@@ -151,6 +151,7 @@ export default function HomeScreen({ navigation }) {
     { title: t('home.scanQr'), detail: t('home.qrDetail'), icon: 'scan-outline', bg: '#EAF5FC', color: '#087EA4', press: () => navigation.navigate('PetQRScan', { fromScreen: 'Home' }) },
     { title: t('home.bookings'), detail: t('home.bookingDetail'), icon: 'calendar-outline', bg: '#EAF5FC', color: '#087EA4', press: () => navigation.navigate('Bookings') },
     { title: t('home.chat'), detail: t('home.chatDetail'), icon: 'chatbubbles-outline', bg: '#EAF5FC', color: '#087EA4', press: () => navigation.navigate('ChatList') },
+    { title: 'PALS', detail: 'Meet people and make plans.', icon: 'people-outline', bg: '#EAF5FC', color: '#087EA4', press: () => navigation.navigate('Bonding') },
     { title: 'Community', detail: 'Share moments with pets and people.', icon: 'people-outline', bg: '#DDF4FA', color: '#087EA4', press: () => navigation.navigate('CommunityFeed') },
     { title: t('home.tags'), detail: t('home.tagDetail'), icon: 'pricetag-outline', bg: '#EAF5FC', color: '#087EA4', press: () => openSmartTags() },
   ];
