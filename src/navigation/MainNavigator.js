@@ -4,6 +4,7 @@ import Icon from '@expo/vector-icons/Ionicons';
 import ClearTabBar from '../components/ClearTabBar';
 
 import HomeScreen from '../screens/main/HomeScreen';
+import CommunityFeedScreen from '../screens/community/CommunityFeedScreen';
 import BondingScreen from '../screens/community/PalsLiveScreen';
 import BookingsScreen from '../screens/main/BookingsScreen';
 import BookingDetailScreen from '../screens/main/BookingDetailScreen';
@@ -100,6 +101,7 @@ function HomeStack() {
   return (
     <Stack.Navigator>
       <Stack.Screen name="HomeMain" component={HomeScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="CommunityFeed" component={CommunityFeedScreen} options={{ headerShown: false }} />
       <Stack.Screen name="Services" component={ServicesScreen} options={{ headerShown: false }} />
       <Stack.Screen name="SitterProfile" component={SitterProfileScreen} options={{ title: 'Sitter Profile' }} />
     </Stack.Navigator>
