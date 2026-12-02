@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import ScreenWrapper from '../../components/ScreenWrapper';
 import { useAppAlert } from '../../context/AlertContext';
-import { BackArrowIcon, EnvelopeIcon, PhoneCallIcon } from '../../assets';
+import { BackArrowIcon, EnvelopeIcon } from '../../assets';
 import { API_ENDPOINTS } from '../../config/api';
 
 const maskEmail = (email) => {
@@ -19,17 +19,10 @@ const maskEmail = (email) => {
   return `${localPart[0]}***@${domain}`;
 };
 
-const maskPhone = (phone) => {
-  if (!phone) return '';
-  const cleaned = phone.replace(/\D/g, '');
-  if (cleaned.length < 4) return '***' + cleaned;
-  return '***' + cleaned.slice(-4);
-};
-
 export default function OTPMethodScreen({ route, navigation }) {
   const alert = useAppAlert();
   const { email, password, fullName, phoneNumber, yearsOfExperience, referralCode, userId: existingUserId } = route.params || {};
-  const [selectedMethod, setSelectedMethod] = useState('email');
+  const selectedMethod = 'email';
   const [loading, setLoading] = useState(false);
   const [registeredUserId, setRegisteredUserId] = useState(existingUserId || null);
 
@@ -45,7 +38,7 @@ export default function OTPMethodScreen({ route, navigation }) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             phone: phoneNumber,
-            otpMethod: selectedMethod,
+            otpMethod: 'email',
             otpLength: PREFERRED_OTP_LENGTH,
           }),
         });
@@ -63,7 +56,7 @@ export default function OTPMethodScreen({ route, navigation }) {
             fullName,
             yearsOfExperience,
             referredByCode: referralCode || undefined,
-            otpMethod: selectedMethod,
+            otpMethod: 'email',
             otpLength: PREFERRED_OTP_LENGTH,
           }),
         });
@@ -99,7 +92,7 @@ export default function OTPMethodScreen({ route, navigation }) {
         email,
         phoneNumber,
         userId: registeredUserId || data.data?.pendingId,
-        otpMethod: selectedMethod,
+        otpMethod: 'email',
         codeLength: receivedOtpLength(data),
         _devOtp: data.data?._devOtp || data._devOtp || null,
       });
@@ -113,11 +106,7 @@ export default function OTPMethodScreen({ route, navigation }) {
   const Option = ({ method, icon, label, detail, recommended }) => {
     const active = selectedMethod === method;
     return (
-      <TouchableOpacity
-        style={[styles.option, active && styles.optionActive]}
-        onPress={() => setSelectedMethod(method)}
-        activeOpacity={0.7}
-      >
+      <View style={[styles.option, active && styles.optionActive]}>
         <View style={[styles.radio, active && styles.radioActive]}>
           {active && <View style={styles.radioDot} />}
         </View>
@@ -135,7 +124,7 @@ export default function OTPMethodScreen({ route, navigation }) {
           </View>
           <Text style={styles.detail}>{detail}</Text>
         </View>
-      </TouchableOpacity>
+      </View>
     );
   };
 
@@ -149,7 +138,7 @@ export default function OTPMethodScreen({ route, navigation }) {
 
       <View style={styles.body}>
         <Text style={styles.title}>Verify Your Account</Text>
-        <Text style={styles.subtitle}>How would you like to receive your code?</Text>
+        <Text style={styles.subtitle}>We’ll send your verification code to your email.</Text>
 
         <View style={styles.options}>
           <Option
@@ -158,12 +147,6 @@ export default function OTPMethodScreen({ route, navigation }) {
             label="Email"
             detail={maskEmail(email)}
             recommended
-          />
-          <Option
-            method="sms"
-            icon={<PhoneCallIcon width={20} height={20} fill={selectedMethod === 'sms' ? '#32A6D8' : '#999'} />}
-            label="Text Message (SMS)"
-            detail={maskPhone(phoneNumber)}
           />
         </View>
       </View>
