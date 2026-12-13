@@ -5,6 +5,7 @@ import ScreenWrapper from '../../components/ScreenWrapper';
 import { BackArrowIcon, StarIcon, ProfileImagePersonIcon } from '../../assets';
 import Button from '../../components/Button';
 import api from '../../config/api';
+import { maybeAskForReview } from '../../utils/storeReview';
 
 export default function SubmitReviewScreen({ navigation, route }) {
   const alert = useAppAlert();
@@ -34,7 +35,11 @@ export default function SubmitReviewScreen({ navigation, route }) {
       });
 
       if (response.data?.success) {
-        alert('Thank You!', 'Your review has been submitted successfully.', 'success', 'OK', () => navigation.goBack());
+        alert('Thank You!', 'Your review has been submitted successfully.', 'success', 'OK', () => {
+          navigation.goBack();
+          // Let the success alert and navigation finish before showing the native store prompt.
+          setTimeout(() => maybeAskForReview(), 700);
+        });
       } else {
         throw new Error(response.data?.message || 'Failed to submit review');
       }
