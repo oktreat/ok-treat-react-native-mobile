@@ -3,7 +3,7 @@
     "name": "OkTreat",
     "slug": "oktreat",
     "scheme": "oktreat",
-    "version": "2.2.5",
+    "version": "2.2.6",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "splash": {
@@ -23,7 +23,7 @@
         "NSLocationWhenInUseUsageDescription": "This app uses your location to alert you about missing pets near you and to find nearby pet sitters.",
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "90.1"
+      "buildNumber": "91"
     },
     "android": {
       "adaptiveIcon": {
@@ -42,7 +42,7 @@
       "softwareKeyboardLayoutMode": "resize",
       "config": {
         "googleMaps": {
-          "apiKey": "AIzaSyCKC_xOrCxAmFIdYpDVTYMDi9CYp_DE5rs"
+          "apiKey": ""
         }
       },
       "versionCode": 42
