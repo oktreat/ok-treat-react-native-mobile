@@ -79,6 +79,11 @@
       "./plugins/withReleaseSigning",
       "./plugins/withPodDeploymentTarget"
     ],
-    "icon": "./assets/icon.png"
+    "icon": "./assets/icon.png",
+    "extra": {
+      "eas": {
+        "projectId": "11f715f1-fc6e-475a-aeaa-e4e05660b452"
+      }
+    }
   }
 }
