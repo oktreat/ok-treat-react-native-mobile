@@ -276,6 +276,21 @@ export default function HomeScreen({ navigation }) {
             </TouchableOpacity>
           </View>
 
+          {/* PALS stays inside OkTreat as an activity map and group chat. */}
+          <View style={styles.row}>
+            <TouchableOpacity
+              style={[styles.actionCard, { height: 92 }]}
+              onPress={() => navigation.navigate('PalsActivities')}
+            >
+              <View style={styles.cardContent}>
+                <View style={styles.iconWrapper}>
+                  <Icon name="people-outline" size={34} color="#32A6D8" />
+                </View>
+                <Text style={styles.actionLabel}>PALS activities</Text>
+              </View>
+            </TouchableOpacity>
+          </View>
+
           {/* Row 4 - Become a Sitter */}
           {!isApprovedSitter && (
             <View style={styles.row}>
