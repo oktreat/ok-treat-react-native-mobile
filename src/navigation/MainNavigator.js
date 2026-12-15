@@ -18,6 +18,8 @@ import {
 } from '../assets';
 
 import HomeScreen from '../screens/main/HomeScreen';
+import PalsActivitiesScreen from '../screens/pals/PalsActivitiesScreen';
+import PalsChatScreen from '../screens/pals/PalsChatScreen';
 import BookingsScreen from '../screens/main/BookingsScreen';
 import BookingDetailScreen from '../screens/main/BookingDetailScreen';
 import RebookScreen from '../screens/main/RebookScreen';
@@ -401,6 +403,8 @@ export default function MainNavigator() {
       <RootStack.Screen name="NotificationPreferences" component={NotificationPreferencesScreen} />
       <RootStack.Screen name="ChatList" component={ChatListScreen} />
       <RootStack.Screen name="ChatConversation" component={ChatConversationScreen} />
+      <RootStack.Screen name="PalsActivities" component={PalsActivitiesScreen} />
+      <RootStack.Screen name="PalsChat" component={PalsChatScreen} />
       {/* Service detail screens without bottom tabs */}
       <RootStack.Screen name="ServiceSearch" component={ServiceSearchScreen} />
       <RootStack.Screen name="LocationPicker" component={LocationPickerScreen} />
