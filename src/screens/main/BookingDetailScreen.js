@@ -17,6 +17,9 @@ import { BackArrowIcon, ProfileImagePersonIcon, DogImage } from '../../assets';
 import { useAppAlert } from '../../context/AlertContext';
 import { cancelBooking } from '../../services/bookingService';
 import api from '../../config/api';
+import { useRevenueFlags } from '../../hooks/useRevenueFlags';
+import { bookingFeePayState, formatUsd } from '../../utils/revenueModel';
+import { openInAppBrowser } from '../../config/links';
 
 const SERVICE_META = {
   PET_WALKING:    { label: 'Pet Walking',   icon: 'walk-outline' },
@@ -69,6 +72,9 @@ export default function BookingDetailScreen({ navigation, route }) {
   const [booking, setBooking] = useState(seed);
   const [loading, setLoading] = useState(!seed);
   const [actionInFlight, setActionInFlight] = useState(false);
+  const revenue = useRevenueFlags();
+  const [bookingFee, setBookingFee] = useState(null);
+  const [feePayInFlight, setFeePayInFlight] = useState(false);
 
   const fetchOne = useCallback(async () => {
     if (!bookingId) return;
@@ -90,6 +96,49 @@ export default function BookingDetailScreen({ navigation, route }) {
       fetchOne();
     }, [fetchOne])
   );
+
+  // Booking service fee (flag-gated, default OFF): owner-only pay
+  // surface after completion. While the flag is off this never fetches
+  // and the card below never renders.
+  const feeEnabled = revenue.bookingServiceFee.enabled;
+  const isOwnerView = route?.params?.mode !== 'sitter';
+  useFocusEffect(
+    useCallback(() => {
+      if (!feeEnabled || !isOwnerView || !bookingId) return undefined;
+      let cancelled = false;
+      api.get(`/revenue/bookings/${bookingId}/booking-fee`)
+        .then((res) => { if (!cancelled) setBookingFee(res.data?.data || null); })
+        .catch(() => { if (!cancelled) setBookingFee(null); });
+      return () => { cancelled = true; };
+    }, [feeEnabled, isOwnerView, bookingId])
+  );
+
+  const handlePayBookingFee = async () => {
+    if (!booking?.id || feePayInFlight) return;
+    try {
+      setFeePayInFlight(true);
+      const res = await api.post(`/revenue/bookings/${booking.id}/booking-fee/checkout`);
+      const data = res.data?.data || {};
+      if (data.status === 'PAID') {
+        setBookingFee((f) => ({ ...(f || {}), status: 'PAID' }));
+        return;
+      }
+      const url = data.url;
+      // Only follow a backend-created Stripe Checkout URL.
+      let ok = false;
+      try { const u = new URL(url); ok = u.protocol === 'https:' && u.hostname === 'checkout.stripe.com'; } catch (e) { ok = false; }
+      if (!ok) throw new Error('Checkout is unavailable. Please try again later.');
+      await openInAppBrowser(url);
+      // Refresh fee state after returning from Checkout; the webhook,
+      // not this screen, marks the fee paid.
+      const feeRes = await api.get(`/revenue/bookings/${booking.id}/booking-fee`).catch(() => null);
+      if (feeRes?.data?.data) setBookingFee(feeRes.data.data);
+    } catch (e) {
+      alert(copy('Could not start payment'), e?.response?.data?.message || e?.message || 'Try again in a moment.', 'error');
+    } finally {
+      setFeePayInFlight(false);
+    }
+  };
 
   const handleCancel = () => {
     // Use RN's native Alert.alert for confirmation — the app's useAppAlert()
@@ -288,6 +337,36 @@ export default function BookingDetailScreen({ navigation, route }) {
                 {refundable.toLocaleString()}{' '}{copy("TreatCoins are held — they'll return to your wallet if the booking is cancelled or declined.")}</Text>
             )}
           </View>
+
+          {/* Booking service fee: disclosure before completion, pay
+              surface after. Hidden entirely while the flag is off,
+              for sitters, and on paid-lane bookings. */}
+          {(() => {
+            const feeState = bookingFeePayState(revenue, { booking, fee: bookingFee, isOwner: isOwnerView });
+            if (feeState.kind === 'hidden') return null;
+            return (
+              <View style={styles.card}>
+                <Text style={styles.cardTitle}>{copy('OkTreat service fee')}</Text>
+                <Text style={styles.notesText}>{copy(feeState.headline)}</Text>
+                <Text style={styles.dimSm}>{copy(feeState.body)}</Text>
+                {feeState.kind === 'payable' && (
+                  <TouchableOpacity
+                    style={[styles.actionBtn, styles.actionPrimary, feePayInFlight && styles.actionDisabled]}
+                    onPress={handlePayBookingFee}
+                    disabled={feePayInFlight}
+                  >
+                    {feePayInFlight ? (
+                      <ActivityIndicator color="#0D0D12" />
+                    ) : (
+                      <Text style={styles.actionPrimaryText}>
+                        {copy(feeState.retry ? 'Retry payment' : 'Pay')} {formatUsd(feeState.amountUsd)}
+                      </Text>
+                    )}
+                  </TouchableOpacity>
+                )}
+              </View>
+            );
+          })()}
 
           {/* Notes */}
           {!!booking.notes && (
