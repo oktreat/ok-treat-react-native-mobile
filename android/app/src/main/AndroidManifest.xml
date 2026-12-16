@@ -1,6 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+  <!-- Coarse (approximate) location only: nearby sitters, missing-pet alerts
+       and PALS are city-level, so precise location is never requested.
+       expo-location's library manifest and config plugin both declare
+       ACCESS_FINE_LOCATION; tools:node="remove" strips it from the merged
+       manifest (mirrors android.blockedPermissions in app.json for prebuild). -->
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove"/>
   <uses-permission android:name="android.permission.CAMERA"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
