@@ -6,17 +6,15 @@
 //   these are the recommended defaults the package card explains.
 //
 // Starter/referral amounts mirror backend: referral 100/100
-// (backend src/utils/referral.js); starter grant for the original 24
-// members is being topped up to 300 (backend PR #41). NOTE: at
-// 60/hour, 300 starter = 5 hours and referral 100 = 1 hr 40 min —
-// neither covers a boarding day (1,440). Recommended fix pending
-// Patrick's decision: starter 4,320 (= 3 boarding days / 72 hours).
-// Change STARTER_TREATCOINS here and in the grant script together.
+// (backend src/utils/referral.js). Patrick's decision (2026-12-16):
+// starter grant for the original 24 members is 4,320 TreatCoins
+// (= 3 boarding days / 72 hours at 1,440/day), not 300 (only 5 hours).
+// Change STARTER_TREATCOINS here and in the backend grant together.
 export const COINS_PER_HOUR = 60;
 export const COINS_PER_BOARDING_DAY = 1440;
-export const STARTER_TREATCOINS = 300;
+export const STARTER_TREATCOINS = 4320;
 export const REFERRAL_TREATCOINS = 100;
-export const RECOMMENDED_STARTER_TREATCOINS = 4320;
+export const RECOMMENDED_STARTER_TREATCOINS = STARTER_TREATCOINS;
 
 // Human equivalence for a coin amount at the default rates, e.g.
 // 300 -> "5 hours of care", 1440 -> "1 boarding day",
@@ -46,7 +44,7 @@ export const BARTER_PACKAGE_LINES = [
   },
   {
     title: 'Starter TreatCoins',
-    body: `Our first 24 members start with ${STARTER_TREATCOINS} starter TreatCoins (${coinEquivalence(STARTER_TREATCOINS)}). Invite a friend and you each get ${REFERRAL_TREATCOINS} TreatCoins (${coinEquivalence(REFERRAL_TREATCOINS)}).`,
+    body: `Our first 24 members start with ${STARTER_TREATCOINS.toLocaleString()} starter TreatCoins (${coinEquivalence(STARTER_TREATCOINS)}). Invite a friend and you each get ${REFERRAL_TREATCOINS} TreatCoins (${coinEquivalence(REFERRAL_TREATCOINS)}).`,
   },
   {
     title: 'Booking fee',
