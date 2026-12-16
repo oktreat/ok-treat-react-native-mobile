@@ -43,6 +43,7 @@ import ShopCoinsScreen from '../screens/financial/ShopCoinsScreen';
 import PaymentMethodsScreen from '../screens/financial/PaymentMethodsScreen';
 import TransactionHistoryScreen from '../screens/financial/TransactionHistoryScreen';
 import CashOutScreen from '../screens/financial/CashOutScreen';
+import PlusMembershipScreen from '../screens/financial/PlusMembershipScreen';
 
 import ChatListScreen from '../screens/messages/ChatListScreen';
 import ChatConversationScreen from '../screens/messages/ChatConversationScreen';
@@ -299,6 +300,9 @@ export default function MainNavigator() {
       <RootStack.Screen name="TransactionHistory" component={TransactionHistoryScreen} />
       <RootStack.Screen name="CashOut" component={CashOutScreen} />
       <RootStack.Screen name="ShopCoins" component={ShopCoinsScreen} />
+      {/* Plus paywall: menu entry is flag-gated (default OFF); route is
+          registered so enabling the flag needs no navigation change. */}
+      <RootStack.Screen name="PlusMembership" component={PlusMembershipScreen} />
       {/* PaymentMethods (AlohaPay) is also registered inside MoreStack —
           mirror at the root so deep-link callers like notification taps,
           which originate outside the More tab, can reach it directly. */}

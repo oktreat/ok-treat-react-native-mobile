@@ -403,5 +403,6 @@
   "Barter balance — earned by sitting, spent on sitting": "互换余额 — 通过照护赚取，用于照护",
   "No earning activity yet. Sit for a member's pet and the TreatCoins you earn will show up here.": "暂无赚取记录。照护会员的宠物后，您赚取的TreatCoins将显示在这里。",
   "Verify your account and apply my code to get {{friend}} bonus TreatCoins. I get {{inviter}} TreatCoins too. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "验证账户并使用我的推荐码，即可获得{{friend}}奖励TreatCoins。我也会获得{{inviter}}TreatCoins。TreatCoins是互换积分：通过照护赚取，用于照护，不能购买或提现。",
-  "Your friend gets {{friend}} bonus TreatCoins and you get {{inviter}} TreatCoins when they verify their account and apply your referral code. One referral reward per account. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "好友验证账户并使用您的推荐码后，好友可获得{{friend}}奖励TreatCoins，您可获得{{inviter}}TreatCoins。每个账户仅限一次推荐奖励。TreatCoins是互换积分：通过照护赚取，用于照护，不能购买或提现。"
+  "Your friend gets {{friend}} bonus TreatCoins and you get {{inviter}} TreatCoins when they verify their account and apply your referral code. One referral reward per account. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "好友验证账户并使用您的推荐码后，好友可获得{{friend}}奖励TreatCoins，您可获得{{inviter}}TreatCoins。每个账户仅限一次推荐奖励。TreatCoins是互换积分：通过照护赚取，用于照护，不能购买或提现。",
+  "OkTreat Plus": "OkTreat Plus"
 }

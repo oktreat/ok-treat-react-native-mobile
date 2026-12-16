@@ -799,5 +799,6 @@
   "Barter balance — earned by sitting, spent on sitting": "交換残高 — 預かることで獲得し、お預かりに使う",
   "No earning activity yet. Sit for a member's pet and the TreatCoins you earn will show up here.": "まだ獲得履歴がありません。メンバーのペットを預かると、獲得したTreatCoinsがここに表示されます。",
   "Verify your account and apply my code to get {{friend}} bonus TreatCoins. I get {{inviter}} TreatCoins too. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "アカウントを確認して紹介コードを適用すると、{{friend}} TreatCoinsの特典を受け取れます。紹介者にも{{inviter}} TreatCoinsが付与されます。TreatCoinsは交換クレジットです。預かることで獲得し、お預かりに使い、購入も換金もできません。",
-  "Your friend gets {{friend}} bonus TreatCoins and you get {{inviter}} TreatCoins when they verify their account and apply your referral code. One referral reward per account. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "友達がアカウントを認証し、あなたの紹介コードを使用すると、友達に{{friend}}ボーナスTreatCoins、あなたに{{inviter}}TreatCoinsが付与されます。紹介特典は1アカウントにつき1回です。TreatCoinsは交換クレジットです。預かることで獲得し、お預かりに使い、購入も換金もできません。"
+  "Your friend gets {{friend}} bonus TreatCoins and you get {{inviter}} TreatCoins when they verify their account and apply your referral code. One referral reward per account. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "友達がアカウントを認証し、あなたの紹介コードを使用すると、友達に{{friend}}ボーナスTreatCoins、あなたに{{inviter}}TreatCoinsが付与されます。紹介特典は1アカウントにつき1回です。TreatCoinsは交換クレジットです。預かることで獲得し、お預かりに使い、購入も換金もできません。",
+  "OkTreat Plus": "OkTreat Plus"
 }
