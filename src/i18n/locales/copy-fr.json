@@ -797,5 +797,22 @@
   "No earning activity yet. Sit for a member's pet and the TreatCoins you earn will show up here.": "Aucun gain pour le moment. Gardez l’animal d’un membre et les TreatCoins gagnés apparaîtront ici.",
   "Verify your account and apply my code to get {{friend}} bonus TreatCoins. I get {{inviter}} TreatCoins too. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "Vérifiez votre compte et utilisez mon code pour recevoir {{friend}} TreatCoins bonus. Je recevrai aussi {{inviter}} TreatCoins. Les TreatCoins sont un crédit d’échange : gagnés en gardant, dépensés en garde, ils ne peuvent être ni achetés ni retirés en espèces.",
   "Your friend gets {{friend}} bonus TreatCoins and you get {{inviter}} TreatCoins when they verify their account and apply your referral code. One referral reward per account. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "Votre ami reçoit {{friend}} TreatCoins bonus et vous recevez {{inviter}} TreatCoins lorsqu’il vérifie son compte et utilise votre code de parrainage. Une seule récompense par compte. Les TreatCoins sont un crédit d’échange : gagnés en gardant, dépensés en garde, ils ne peuvent être ni achetés ni retirés en espèces.",
-  "OkTreat Plus": "OkTreat Plus"
+  "OkTreat Plus": "OkTreat Plus",
+  "Phone change is not available yet. Please try again later.": "Le changement de numéro n'est pas encore disponible. Veuillez réessayer plus tard.",
+  "Please enter a valid phone number": "Veuillez saisir un numéro de téléphone valide",
+  "That is already your current phone number": "C'est déjà votre numéro actuel",
+  "Could not send the verification code. Please try again.": "Impossible d'envoyer le code de vérification. Veuillez réessayer.",
+  "Code sent": "Code envoyé",
+  "We sent a verification code by SMS to": "Nous avons envoyé un code de vérification par SMS au",
+  "Please enter the verification code": "Veuillez saisir le code de vérification",
+  "Invalid code. Please try again.": "Code invalide. Veuillez réessayer.",
+  "Phone number updated successfully!": "Numéro de téléphone mis à jour !",
+  "Phone number": "Numéro de téléphone",
+  "Current": "Actuel",
+  "Send verification code": "Envoyer le code de vérification",
+  "Verification code": "Code de vérification",
+  "Verifying...": "Vérification...",
+  "Verify & save phone": "Vérifier et enregistrer",
+  "Resend code": "Renvoyer le code",
+  "Changing your phone needs a code sent by SMS to the new number.": "Le changement de numéro nécessite un code envoyé par SMS au nouveau numéro."
 }

@@ -132,10 +132,11 @@ export function parsePhone(saved) {
     return { dialCode: fallback.dial, national: digits };
   }
 
-  // Try progressively longer country-code prefixes (1, 2, 3 digits)
-  // against our REGION_INFO. First match wins.
+  // Try the LONGEST country-code prefix first (3, 2, then 1 digit)
+  // against our REGION_INFO, so +44… parses as GB (+44) and never as a
+  // 1-digit code, and +353… as IE rather than a shorter prefix.
   const knownDials = new Set(Object.values(REGION_INFO).map((v) => v.dial));
-  for (const len of [1, 2, 3]) {
+  for (const len of [3, 2, 1]) {
     const candidate = '+' + digits.slice(0, len);
     if (knownDials.has(candidate)) {
       return { dialCode: candidate, national: digits.slice(len) };
@@ -153,9 +154,27 @@ export function parsePhone(saved) {
  */
 export function toE164(dialCode, national) {
   const dialDigits = (dialCode || '').replace(/[^0-9]/g, '');
-  const nationalDigits = (national || '').replace(/[^0-9]/g, '');
+  let nationalDigits = (national || '').replace(/[^0-9]/g, '');
   if (!nationalDigits) return '';
+  // Drop a national trunk "0" typed with the country code selected
+  // (e.g. +44 07418… -> +447418…), except Italy (+39) where the
+  // leading zero is part of the number.
+  if (dialDigits !== '39' && nationalDigits.startsWith('0')) {
+    nationalDigits = nationalDigits.slice(1);
+  }
   return '+' + dialDigits + nationalDigits;
+}
+
+/**
+ * Display a stored E.164 phone as "+<country code> <national>", e.g.
+ * "+447418343382" -> "+44 7418343382" (not "+4 47418343382").
+ * Returns '' for empty input; unparseable values pass through as-is.
+ */
+export function formatPhoneDisplay(raw) {
+  if (!raw || typeof raw !== 'string' || !raw.trim()) return '';
+  if (!raw.trim().startsWith('+')) return raw.trim();
+  const { dialCode, national } = parsePhone(raw);
+  return national ? `${dialCode} ${national}` : dialCode;
 }
 
 /**

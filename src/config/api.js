@@ -30,6 +30,12 @@ export const API_ENDPOINTS = {
   GET_PROFILE: `${API_BASE_URL}/api/auth/profile`,
   UPDATE_PROFILE: `${API_BASE_URL}/api/auth/profile`,
   UPDATE_AVATAR: `${API_BASE_URL}/api/users/avatar`,
+  // Phone change (authenticated): request sends an SMS OTP to the NEW
+  // number; verify checks the code and only then updates user.phone.
+  // Backend contract: POST { phone: '<E.164>' } / POST { phone, code }
+  // -> { success, data: { user } }. Email stays locked.
+  PHONE_CHANGE_REQUEST: `${API_BASE_URL}/api/auth/phone/change/request`,
+  PHONE_CHANGE_VERIFY: `${API_BASE_URL}/api/auth/phone/change/verify`,
   DELETE_ACCOUNT: `${API_BASE_URL}/api/users/profile`,
 
   // Pet endpoints (add later)
