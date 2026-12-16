@@ -7,16 +7,16 @@ import { BackArrowIcon, CoinIcon, CoinInIcon } from '../../assets';
 import { Button } from '../../components';
 import api from '../../config/api';
 import { useFocusEffect } from '@react-navigation/native';
-import CashOutComingSoonDialog from '../../components/CashOutComingSoonDialog';
+import { TREATCOINS_BARTER_COPY } from '../../utils/treatCoinsCopy';
 import TreatCoinMotion from '../../components/TreatCoinMotion';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSelector } from 'react-redux';
 import { useWallet } from '../../context/WalletContext';
 
-// Map a CoinTransaction.type to which tab it belongs in. SPEND and ADJUST
-// land in Payments (money the user spent); EARN/REFUND/PURCHASE/BONUS in
-// Earning (money coming in). Cash-out related types are reserved for
-// Phase 2 (CASHOUT / CASHOUT_FEE → Withdrawals tab).
+// True barter: TreatCoins are earned by sitting and spent on sitting only.
+// Map a CoinTransaction.type to which tab it belongs in. Credits (EARN,
+// REFUND, BONUS, and any legacy PURCHASE rows) land in Earning; SPEND and
+// ADJUST land in Payments. There is no withdrawal tab.
 const TAB_FOR_TYPE = {
   PURCHASE: 'Earning',
   EARN: 'Earning',
@@ -24,8 +24,6 @@ const TAB_FOR_TYPE = {
   BONUS: 'Earning',
   SPEND: 'Payments',
   ADJUST: 'Payments',
-  CASHOUT: 'Withdrawals',
-  CASHOUT_FEE: 'Withdrawals',
 };
 
 export default function PaymentMethodsScreen({ navigation }) {
@@ -35,14 +33,10 @@ export default function PaymentMethodsScreen({ navigation }) {
   const [earnedCelebration, setEarnedCelebration] = useState(null);
   const [selectedTab, setSelectedTab] = useState('Earning');
   const [earningsOverview, setEarningsOverview] = useState(false);
-  const [withdrawalHistory, setWithdrawalHistory] = useState(false);
   const [documents, setDocuments] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [cashOutDialogOpen, setCashOutDialogOpen] = useState(false);
   const [tabData, setTabData] = useState({
     Earning: [],
-    'Pending Earnings': [],
-    Withdrawals: [],
     Payments: [],
   });
 
@@ -75,7 +69,7 @@ export default function PaymentMethodsScreen({ navigation }) {
       // Classify each ledger row by its `type` field (PURCHASE/EARN/SPEND
       // etc.) using the TAB_FOR_TYPE map. Earlier code classified by sign
       // which incorrectly bucketed owner SPEND rows into "Withdrawals".
-      const buckets = { Earning: [], 'Pending Earnings': [], Withdrawals: [], Payments: [] };
+      const buckets = { Earning: [], Payments: [] };
 
       transactions.forEach((tx) => {
         const amount = Number(tx.amount || 0);
@@ -93,28 +87,13 @@ export default function PaymentMethodsScreen({ navigation }) {
               new Date(tx.createdAt).toLocaleTimeString(displayLocale(), { hour: '2-digit', minute: '2-digit' })
             : '',
           type: tx.description || tx.type || 'Transaction',
-          source: tx.source || 'PURCHASED',
-          cashableAt: tx.cashableAt || null,
+          source: tx.source || null,
           phone: '',
           // Coins are integers — format with thousands separators, prepend "+" for credits
           amount: (amount >= 0 ? '+' : '') + Math.round(amount).toLocaleString(),
           status: 'Completed',
           statusColor: '#3FA477',
         };
-
-        // EARN rows still in 30-day hold → Pending Earnings tab.
-        if (
-          tx.type === 'EARN' &&
-          tx.cashableAt &&
-          new Date(tx.cashableAt) > new Date()
-        ) {
-          buckets['Pending Earnings'].push({
-            ...formatted,
-            status: 'Cashable ' + new Date(tx.cashableAt).toLocaleDateString(displayLocale()),
-            statusColor: '#F59E0B',
-          });
-          return;
-        }
 
         const target = TAB_FOR_TYPE[tx.type] || 'Payments';
         buckets[target].push(formatted);
@@ -142,7 +121,7 @@ export default function PaymentMethodsScreen({ navigation }) {
   // All users see the same tabs. Owners can still have Earning rows from
   // refunds (cancelled bookings → REFUND → Earning per TAB_FOR_TYPE), so
   // hiding those tabs was misleading. Empty tabs render their own empty state.
-  const tabs = ['Earning', 'Pending Earnings', 'Withdrawals', 'Payments'];
+  const tabs = ['Earning', 'Payments'];
 
   if (loading) {
     return (
@@ -187,28 +166,13 @@ export default function PaymentMethodsScreen({ navigation }) {
             <View style={styles.infoCard}>
               <View style={styles.infoLeft}>
                 <Text style={styles.infoTitle}>{copy("Wallet")}</Text>
-                <Text style={styles.promoText}>
-                  {wallet.purchasedCoinBalance.toLocaleString()}{" " + copy("purchased +") + " "}{wallet.earnedCoinBalance.toLocaleString()}{" " + copy("earned")}</Text>
+                <Text style={styles.promoText}>{copy("Barter balance — earned by sitting, spent on sitting")}</Text>
               </View>
               <View style={styles.coinsDisplay}>
                 <CoinIcon width={18} height={18} />
                 <Text style={styles.coinsText}>{wallet.coinBalance.toLocaleString()} TreatCoins</Text>
               </View>
             </View>
-
-            {/* Upcoming Earnings — sitter-only. EARN tx still in 30-day hold. */}
-            {isSitter && (
-              <View style={styles.infoCard}>
-                <View style={styles.infoLeft}>
-                  <Text style={styles.infoTitle}>{copy("Upcoming Earnings")}</Text>
-                  <Text style={styles.promoText}>{copy("In 30-day hold before cash-out")}</Text>
-                </View>
-                <View style={styles.coinsDisplay}>
-                  <CoinIcon width={18} height={18} />
-                  <Text style={styles.coinsText}>{wallet.upcomingEarnings.toLocaleString()} TreatCoins</Text>
-                </View>
-              </View>
-            )}
 
             {/* Processing Payments — role-dependent meaning. */}
             <View style={styles.infoCard}>
@@ -226,10 +190,10 @@ export default function PaymentMethodsScreen({ navigation }) {
               </View>
             </View>
 
-            {/* Cash Out — Phase 2. Shows the coming-soon dialog for now. */}
+            <Text style={styles.barterCopy}>{copy(TREATCOINS_BARTER_COPY)}</Text>
             <Button
-              title={copy("Cash Out")}
-              onPress={() => navigation.navigate('CashOut')}
+              title={copy("Earn TreatCoins")}
+              onPress={() => navigation.navigate('ShopCoins')}
               fullWidth
               size="medium"
             />
@@ -265,20 +229,7 @@ export default function PaymentMethodsScreen({ navigation }) {
           </View>
 
           {/* Transaction List */}
-          {selectedTab === 'Withdrawals' ? (
-            // Withdrawals are gated behind the cash-out feature, which is
-            // not live yet. Show a coming-soon CTA instead of an empty list
-            // so the user understands why it's empty.
-            <View style={styles.withdrawalsEmpty}>
-              <Text style={styles.emptyText}>{copy("Withdrawals will be available once cash-out launches.")}</Text>
-              <TouchableOpacity
-                onPress={() => navigation.navigate('CashOut')}
-                style={styles.learnMoreBtn}
-              >
-                <Text style={styles.learnMoreText}>{copy("Learn more")}</Text>
-              </TouchableOpacity>
-            </View>
-          ) : tabData[selectedTab] && tabData[selectedTab].length > 0 ? (
+          {tabData[selectedTab] && tabData[selectedTab].length > 0 ? (
             <View style={styles.transactionList}>
               {tabData[selectedTab].map((transaction) => (
                 <View key={transaction.id} style={styles.transactionCard}>
@@ -304,7 +255,7 @@ export default function PaymentMethodsScreen({ navigation }) {
                           {copy(transaction.type)}
                         </Text>
                         <Text style={styles.transactionPhone} numberOfLines={1}>
-                          {transaction.source === 'EARNED' ? copy("Earned TreatCoins") : copy("Purchased TreatCoins")}
+                          {transaction.source === 'EARNED' ? copy("Earned TreatCoins") : copy("TreatCoins")}
                         </Text>
                       </View>
                     </View>
@@ -321,7 +272,7 @@ export default function PaymentMethodsScreen({ navigation }) {
                         styles.statusBadge,
                         { backgroundColor: transaction.statusColor }
                       ]}>
-                        <Text style={styles.statusText}>{transaction.status.startsWith('Cashable ') ? copy('Cashable {{date}}', { date: new Date(transaction.cashableAt).toLocaleDateString(displayLocale()) }) : copy(transaction.status)}</Text>
+                        <Text style={styles.statusText}>{copy(transaction.status)}</Text>
                       </View>
                     </View>
                   </View>
@@ -331,20 +282,12 @@ export default function PaymentMethodsScreen({ navigation }) {
           ) : (
             <Text style={styles.emptyText}>
               {selectedTab === 'Earning'
-                ? copy("No earning activity yet. TreatCoin purchases and refunds will show up here.")
-                : selectedTab === 'Pending Earnings'
-                ? copy("Sitters earn TreatCoins on completed bookings, held 30 days before becoming cashable. You'll see pending earnings here once you complete a booking as a sitter.")
-                : selectedTab === 'Payments'
-                ? copy("No payments yet. When you book a service, the TreatCoins spent will appear here.")
-                : copy("No transactions in this tab yet.")}
+                ? copy("No earning activity yet. Sit for a member's pet and the TreatCoins you earn will show up here.")
+                : copy("No payments yet. When you book a service, the TreatCoins spent will appear here.")}
             </Text>
           )}
         </ScrollView>
 
-        <CashOutComingSoonDialog
-          visible={cashOutDialogOpen}
-          onClose={() => setCashOutDialogOpen(false)}
-        />
       </View>
     </ScreenWrapper>
   );
@@ -511,23 +454,11 @@ const styles = StyleSheet.create({
   tabTextActive: {
     color: '#32A6D8',
   },
-  withdrawalsEmpty: {
-    alignItems: 'center',
-    paddingVertical: 40,
-    paddingHorizontal: 24,
-    gap: 12,
-  },
-  learnMoreBtn: {
-    paddingHorizontal: 18,
-    paddingVertical: 10,
-    borderRadius: 999,
-    backgroundColor: '#32A6D8',
-  },
-  learnMoreText: {
-    color: '#fff',
+  barterCopy: {
+    color: '#173342',
     fontSize: 13,
     fontFamily: 'Avenir LT Std',
-    fontWeight: '600',
+    lineHeight: 19,
   },
   emptyText: {
     color: '#818898',

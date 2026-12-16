@@ -167,7 +167,7 @@ export default function MoreScreen({ navigation }) {
       onPress: handleBuyTags,
     },
     {
-      title: 'Shop TreatCoins',
+      title: 'Earn TreatCoins',
       screen: 'ShopCoins',
       component: CreditCardIcon
     },

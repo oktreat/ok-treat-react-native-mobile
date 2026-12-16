@@ -27,7 +27,7 @@ export default function TransactionHistoryScreen({ navigation }) {
       // Fetch balance
       const balanceRes = await api.get('/coins/balance').catch(() => ({ data: {} }));
       const balData = balanceRes.data?.data || balanceRes.data || {};
-      // Backend returns `coinBalance` (sum of purchased + earned buckets).
+      // Backend returns `coinBalance` (the member's total barter balance).
       // The .balance / .coins fallbacks are kept for older API responses.
       setTotalCoins(Number(balData.coinBalance ?? balData.balance ?? balData.coins ?? 0));
 
@@ -41,7 +41,7 @@ export default function TransactionHistoryScreen({ navigation }) {
       const list = Array.isArray(txList) ? txList : [];
 
       const TYPE_LABELS = {
-        PURCHASE: 'TreatCoin purchase',
+        PURCHASE: 'TreatCoins added',
         REFERRAL_BONUS: 'Referral bonus',
         EARN: 'Booking earnings',
         HOLD: 'Booking hold',

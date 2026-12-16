@@ -7,11 +7,11 @@
 // Refresh policy:
 //   - Auto-loads when the provider mounts
 //   - Screens may call refresh() on focus or after an action that changes
-//     balance (purchase, booking, refund). The Stripe purchase + booking
-//     flows already call refresh.
-//   - Polling: there's no automatic poll. Webhook latency from Stripe
-//     means the post-purchase poll loop in ShopCoinsScreen is the only
-//     time we hammer the endpoint.
+//     balance (completed booking, refund, referral).
+//   - Polling: there's no automatic poll.
+// True barter: coinBalance is the spendable barter balance. The legacy
+// purchased/earned bucket fields are kept only for backend compatibility;
+// balances are preserved and shown as one total.
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import api from '../config/api';

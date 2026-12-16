@@ -92,7 +92,7 @@ export default function ContactSitterScreen({ navigation, route }) {
   };
 
   // Refresh balance whenever this screen opens — covers the case where the
-  // user pulled coins via ShopCoins on a sibling stack and came back.
+  // user earned coins via the Earn TreatCoins screen and came back.
   useEffect(() => {
     wallet.refresh();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -203,7 +203,7 @@ export default function ContactSitterScreen({ navigation, route }) {
     if (insufficient) {
       alert(
         'Not Enough TreatCoins',
-        `You need ${totalCost} TreatCoins for this booking but only have ${balance}. Tap Buy TreatCoins to top up.`,
+        `You need ${totalCost} TreatCoins for this booking but only have ${balance}. Earn TreatCoins by sitting for another member's pet.`,
         'pending',
       );
       return;
@@ -234,7 +234,7 @@ export default function ContactSitterScreen({ navigation, route }) {
         alert('No connection', 'We couldn’t reach the server. Check your internet and try again.', 'error');
       } else if (msg && /coin balance/i.test(msg)) {
         // Server-side balance rejection — the message already has need/have numbers.
-        alert('Not enough TreatCoins', `${msg} Tap Buy TreatCoins to top up.`, 'pending');
+        alert('Not enough TreatCoins', msg, 'pending');
       } else if (err?.status === 404) {
         alert('No longer available', msg || 'This sitter or pet is no longer available. Please search again.', 'pending');
       } else if (err?.status === 400 && msg) {
@@ -342,7 +342,7 @@ export default function ContactSitterScreen({ navigation, route }) {
             </View>
           </View>
 
-          {/* Price Summary + balance + Buy Coins CTA */}
+          {/* Price Summary + balance + Earn TreatCoins CTA */}
           {baseRate > 0 && (
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Price Estimate</Text>
@@ -376,7 +376,7 @@ export default function ContactSitterScreen({ navigation, route }) {
                       }}
                     >
                       <Text style={{ color: '#fff', fontWeight: '600', fontSize: 13, fontFamily: 'Avenir LT Std' }}>
-                        Buy TreatCoins
+                        Earn TreatCoins
                       </Text>
                     </TouchableOpacity>
                   </View>

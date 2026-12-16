@@ -62,7 +62,7 @@ export default function ReferralPromptModal({ visible, onClose, onRedeemed }) {
               <Text style={styles.title}>Were you invited?</Text>
               <Text style={styles.subtitle}>
                 {rewardsEnabled
-                  ? `Verify your account and enter a friend's code to get ${referralProgram.referredReward} bonus TreatCoins toward your first booking. Your friend gets ${referralProgram.referrerReward} TreatCoins after you complete your first booking. Enter the code before that booking is completed. The offer active when each reward qualifies applies. Promotional TreatCoins cannot be withdrawn as cash.`
+                  ? `Verify your account and enter a friend's code to get ${referralProgram.referredReward} bonus TreatCoins toward your first booking. Your friend gets ${referralProgram.referrerReward} TreatCoins after you complete your first booking. Enter the code before that booking is completed. The offer active when each reward qualifies applies. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.`
                   : "Enter a friend's referral code. Referral rewards are currently unavailable."}
               </Text>
               <TextInput
