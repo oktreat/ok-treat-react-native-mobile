@@ -817,5 +817,10 @@
   "Verifying...": "確認中...",
   "Verify & save phone": "確認して保存",
   "Resend code": "コードを再送信",
-  "Changing your phone needs a code sent by SMS to the new number.": "電話番号の変更には、新しい番号へのSMSコードが必要です。"
+  "Changing your phone needs a code sent by SMS to the new number.": "電話番号の変更には、新しい番号へのSMSコードが必要です。",
+  "That phone number is already in use by another account": "その電話番号は他のアカウントで使用されています",
+  "Too many code requests. Please wait and try again.": "コードのリクエストが多すぎます。しばらく待ってからお試しください。",
+  "Invalid or expired code. Please try again.": "コードが無効か期限切れです。もう一度お試しください。",
+  "Too many attempts. Please request a new code.": "試行回数が多すぎます。新しいコードをリクエストしてください。",
+  "Change": "変更"
 }

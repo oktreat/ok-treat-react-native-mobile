@@ -422,5 +422,10 @@
   "Verifying...": "验证中...",
   "Verify & save phone": "验证并保存",
   "Resend code": "重新发送验证码",
-  "Changing your phone needs a code sent by SMS to the new number.": "更改电话号码需要向新号码发送短信验证码。"
+  "Changing your phone needs a code sent by SMS to the new number.": "更改电话号码需要向新号码发送短信验证码。",
+  "That phone number is already in use by another account": "该电话号码已被其他账户使用",
+  "Too many code requests. Please wait and try again.": "验证码请求过多，请稍后再试。",
+  "Invalid or expired code. Please try again.": "验证码无效或已过期，请重试。",
+  "Too many attempts. Please request a new code.": "尝试次数过多，请重新获取验证码。",
+  "Change": "更改"
 }
