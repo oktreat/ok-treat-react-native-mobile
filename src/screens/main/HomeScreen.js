@@ -19,6 +19,7 @@ import SitterModeSwitch from '../../components/SitterModeSwitch';
 import TreatCoinMark from '../../components/TreatCoinMark';
 import FloatingActionBubble from '../../components/FloatingActionBubble';
 import { useAppearance } from '../../context/AppearanceContext';
+import { COINS_PER_HOUR, COINS_PER_BOARDING_DAY } from '../../utils/barterPackage';
 
 // Show the referral prompt at most once per app session.
 let referralPromptCheckedThisSession = false;
@@ -205,6 +206,11 @@ export default function HomeScreen({ navigation }) {
           </TouchableOpacity>
           <View style={styles.barterCard}>
             <View style={styles.barterTitleRow}><Text style={[styles.barterTitle, dark && { color: '#F3F7FB' }]}>{t('home.barter')}</Text><TreatCoinMark size={24} /></View>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="How the barter package works" onPress={() => navigation.navigate('ShopCoins')} style={{ marginBottom: 12 }}>
+              <Text style={{ color: dark ? '#B2AAB9' : '#526571', fontSize: 13, lineHeight: 19 }}>
+                {copy(`Earn ${COINS_PER_HOUR} TreatCoins per hour you sit, ${COINS_PER_BOARDING_DAY.toLocaleString()} per boarding day. Spend them when a member sits for your pet. First completed booking: no service fee.`)}
+              </Text>
+            </TouchableOpacity>
             <View pointerEvents="none" style={styles.matchingBadge}>
               <AIMatchingBadge size={64} />
             </View>

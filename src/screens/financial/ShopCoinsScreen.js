@@ -7,6 +7,7 @@ import { BackArrowIcon } from '../../assets';
 import { Button } from '../../components';
 import api from '../../config/api';
 import { TREATCOINS_BARTER_COPY } from '../../utils/treatCoinsCopy';
+import BarterPackageCard from '../../components/BarterPackageCard';
 
 // Earn TreatCoins — true-barter model. This screen used to sell coin
 // packages via Stripe; TreatCoins are now earned by sitting and spent on
@@ -59,6 +60,7 @@ export default function ShopCoinsScreen({ navigation }) {
             <Text style={styles.totalCoinsLabel}>{copy('Your TreatCoin balance')}</Text>
           </View>
           <Text style={styles.barterCopy}>{copy(TREATCOINS_BARTER_COPY)}</Text>
+          <BarterPackageCard />
           <Text style={styles.sectionTitle}>{copy('How barter works')}</Text>
           {steps.map(([title, body]) => (
             <View key={title} style={styles.stepCard}>
