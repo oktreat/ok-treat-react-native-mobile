@@ -35,6 +35,8 @@ export default function EditProfileDetailsScreen({ navigation }) {
   // The new number only replaces the old one after an SMS OTP sent to
   // the NEW number is verified (PHONE_CHANGE_REQUEST/VERIFY).
   const [currentPhone, setCurrentPhone] = useState('');
+  const [currentPhoneDisplay, setCurrentPhoneDisplay] = useState('');
+  const [phoneEditing, setPhoneEditing] = useState(false);
   const [phoneDial, setPhoneDial] = useState(() => parsePhone(user?.phone || '').dialCode);
   const [phoneNational, setPhoneNational] = useState(() => parsePhone(user?.phone || '').national);
   const [phoneOtpSentTo, setPhoneOtpSentTo] = useState('');
@@ -94,9 +96,15 @@ export default function EditProfileDetailsScreen({ navigation }) {
         // picker (e.g. +447418343382 -> +44 / 7418343382).
         if (userData.phone) {
           const parsed = parsePhone(userData.phone);
-          setCurrentPhone(toE164(parsed.dialCode, parsed.national));
+          setCurrentPhone(userData.phone);
+          // Server phoneDisplay is the display source of truth
+          // (never slice phone); local format is only a fallback
+          // for older backends that do not send phoneDisplay.
+          setCurrentPhoneDisplay(userData.phoneDisplay || formatPhoneDisplay(userData.phone));
           setPhoneDial(parsed.dialCode);
           setPhoneNational(parsed.national);
+        } else {
+          setPhoneEditing(true);
         }
         
         // Update Redux state with fresh data
@@ -177,11 +185,22 @@ export default function EditProfileDetailsScreen({ navigation }) {
   };
 
   const newPhoneE164 = toE164(phoneDial, phoneNational);
-  const phoneChanged = !!newPhoneE164 && newPhoneE164 !== currentPhone;
+  const currentE164 = currentPhone ? toE164(parsePhone(currentPhone).dialCode, parsePhone(currentPhone).national) : '';
+  const phoneChanged = !!newPhoneE164 && newPhoneE164 !== currentE164;
 
   const phoneChangeError = (status, data, fallback) => {
     if (status === 404) return copy('Phone change is not available yet. Please try again later.');
-    return data?.message || fallback;
+    switch (data?.code) {
+      case 'INVALID_PHONE': return copy('Please enter a valid phone number');
+      case 'PHONE_UNCHANGED': return copy('That is already your current phone number');
+      case 'PHONE_IN_USE': return copy('That phone number is already in use by another account');
+      case 'OTP_RATE_LIMITED': return copy('Too many code requests. Please wait and try again.');
+      case 'OTP_INVALID':
+      case 'OTP_EXPIRED_OR_INVALID': return copy('Invalid or expired code. Please try again.');
+      case 'OTP_ATTEMPTS_EXCEEDED': return copy('Too many attempts. Please request a new code.');
+      case 'OTP_SEND_FAILED': return copy('Could not send the verification code. Please try again.');
+      default: return data?.message || fallback;
+    }
   };
 
   const handleSendPhoneOtp = async () => {
@@ -198,13 +217,14 @@ export default function EditProfileDetailsScreen({ navigation }) {
       const response = await fetch(API_ENDPOINTS.PHONE_CHANGE_REQUEST, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ phone: newPhoneE164 }),
+        body: JSON.stringify({ countryCode: phoneDial, nationalNumber: phoneNational }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(phoneChangeError(response.status, data, 'Could not send the verification code. Please try again.'));
-      setPhoneOtpSentTo(newPhoneE164);
+      // Keep data.phone verbatim for verify; display phoneDisplay.
+      setPhoneOtpSentTo(data?.data?.phone || newPhoneE164);
       setPhoneOtpCode('');
-      alert(copy('Code sent'), `${copy('We sent a verification code by SMS to')} ${formatPhoneDisplay(newPhoneE164)}`, 'success');
+      alert(copy('Code sent'), `${copy('We sent a verification code by SMS to')} ${data?.data?.phoneDisplay || formatPhoneDisplay(newPhoneE164)}`, 'success');
     } catch (error) {
       alert(copy('Error'), error.message || copy('Could not send the verification code. Please try again.'), 'error');
     } finally {
@@ -214,7 +234,7 @@ export default function EditProfileDetailsScreen({ navigation }) {
 
   const handleVerifyPhoneOtp = async () => {
     const code = phoneOtpCode.replace(/[^0-9]/g, '');
-    if (!phoneOtpSentTo || code.length < 4) {
+    if (!phoneOtpSentTo || code.length !== 6) {
       alert(copy('Error'), copy('Please enter the verification code'), 'error');
       return;
     }
@@ -233,7 +253,9 @@ export default function EditProfileDetailsScreen({ navigation }) {
         await AsyncStorage.setItem('user', JSON.stringify(updatedUser));
       }
       const parsed = parsePhone(updatedUser?.phone || phoneOtpSentTo);
-      setCurrentPhone(toE164(parsed.dialCode, parsed.national));
+      setCurrentPhone(updatedUser?.phone || phoneOtpSentTo);
+      setCurrentPhoneDisplay(updatedUser?.phoneDisplay || formatPhoneDisplay(updatedUser?.phone || phoneOtpSentTo));
+      setPhoneEditing(false);
       setPhoneDial(parsed.dialCode);
       setPhoneNational(parsed.national);
       setPhoneOtpSentTo('');
@@ -389,6 +411,15 @@ export default function EditProfileDetailsScreen({ navigation }) {
             {/* Phone Number Field - changeable with SMS OTP to the new number */}
             <View style={styles.fieldContainer}>
               <Text style={styles.fieldLabel}>{copy("Phone Number")}</Text>
+              {!phoneEditing && !!currentPhone ? (
+                <View style={styles.phoneCurrentRow}>
+                  <Text style={styles.phoneCurrentText}>{currentPhoneDisplay}</Text>
+                  <TouchableOpacity style={styles.phoneAction} onPress={() => setPhoneEditing(true)}>
+                    <Text style={styles.phoneActionText}>{copy("Change")}</Text>
+                  </TouchableOpacity>
+                </View>
+              ) : (
+              <>
               <PhoneInput
                 value={phoneNational}
                 onChangePhone={(text) => { setPhoneNational(text); setPhoneOtpSentTo(''); setPhoneOtpCode(''); }}
@@ -399,7 +430,7 @@ export default function EditProfileDetailsScreen({ navigation }) {
                 editable={!phoneBusy}
               />
               {!!currentPhone && (
-                <Text style={styles.helperText}>{copy("Current")}: {formatPhoneDisplay(currentPhone)}</Text>
+                <Text style={styles.helperText}>{copy("Current")}: {currentPhoneDisplay}</Text>
               )}
               {phoneChanged && !phoneOtpSentTo && (
                 <TouchableOpacity style={styles.phoneAction} onPress={handleSendPhoneOtp} disabled={phoneBusy}>
@@ -427,6 +458,8 @@ export default function EditProfileDetailsScreen({ navigation }) {
                 </View>
               )}
               <Text style={styles.helperText}>{copy("Changing your phone needs a code sent by SMS to the new number.")}</Text>
+              </>
+              )}
             </View>
 
             {/* Gender Field */}
@@ -606,6 +639,22 @@ const styles = StyleSheet.create({
   disabledInput: {
     opacity: 0.6,
     backgroundColor: '#F5F5F5',
+  },
+  phoneCurrentRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    height: 56,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#EBEBEB',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 16,
+  },
+  phoneCurrentText: {
+    color: '#040404',
+    fontSize: 14,
+    fontFamily: 'Poppins',
   },
   phoneInput: {
     height: 56,

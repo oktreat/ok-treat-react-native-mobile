@@ -814,5 +814,10 @@
   "Verifying...": "Überprüfung...",
   "Verify & save phone": "Bestätigen und speichern",
   "Resend code": "Code erneut senden",
-  "Changing your phone needs a code sent by SMS to the new number.": "Zum Ändern Ihrer Nummer ist ein Code nötig, der per SMS an die neue Nummer gesendet wird."
+  "Changing your phone needs a code sent by SMS to the new number.": "Zum Ändern Ihrer Nummer ist ein Code nötig, der per SMS an die neue Nummer gesendet wird.",
+  "That phone number is already in use by another account": "Diese Telefonnummer wird bereits von einem anderen Konto verwendet",
+  "Too many code requests. Please wait and try again.": "Zu viele Code-Anfragen. Bitte warten Sie und versuchen Sie es erneut.",
+  "Invalid or expired code. Please try again.": "Ungültiger oder abgelaufener Code. Bitte versuchen Sie es erneut.",
+  "Too many attempts. Please request a new code.": "Zu viele Versuche. Bitte fordern Sie einen neuen Code an.",
+  "Change": "Ändern"
 }

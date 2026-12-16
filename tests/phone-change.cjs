@@ -45,12 +45,16 @@ test('Edit Details: phone editable with OTP to new number, email locked', () => 
   assert.ok(screen.includes('PhoneInput'));
   assert.ok(screen.includes('PHONE_CHANGE_REQUEST'));
   assert.ok(screen.includes('PHONE_CHANGE_VERIFY'));
-  assert.ok(screen.includes('formatPhoneDisplay(currentPhone)'));
+  assert.ok(screen.includes('currentPhoneDisplay'));
+  assert.ok(screen.includes('phoneDisplay'));
+  assert.ok(screen.includes("countryCode: phoneDial, nationalNumber: phoneNational"));
+  assert.ok(screen.includes('copy("Change")'));
+  for (const code of ['INVALID_PHONE','PHONE_UNCHANGED','PHONE_IN_USE','OTP_RATE_LIMITED','OTP_INVALID','OTP_EXPIRED_OR_INVALID','OTP_ATTEMPTS_EXCEEDED','OTP_SEND_FAILED']) assert.ok(screen.includes(code), code);
   // Profile Save must not silently write the phone without OTP.
   const saveBody = screen.slice(screen.indexOf('UPDATE_PROFILE'), screen.indexOf('UPDATE_PROFILE') + 500);
   assert.ok(!/phone/.test(saveBody), 'profile save does not send phone');
 
   const api = read('src/config/api.js');
-  assert.ok(api.includes('/api/auth/phone/change/request'));
-  assert.ok(api.includes('/api/auth/phone/change/verify'));
+  assert.ok(api.includes('/api/users/phone/change/request'));
+  assert.ok(api.includes('/api/users/phone/change/verify'));
 });
