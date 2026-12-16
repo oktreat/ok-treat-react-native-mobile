@@ -42,7 +42,7 @@ const CATEGORIES = [
   {
     key: 'payments',
     title: 'Payments & TreatCoins',
-    description: 'TreatCoin purchases, refunds, earnings, and wallet activity',
+    description: 'TreatCoin earnings, refunds, spending, and wallet activity',
     icon: 'wallet-outline',
     color: '#1F9E5C',
   },

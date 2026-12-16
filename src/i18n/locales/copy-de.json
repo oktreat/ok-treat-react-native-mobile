@@ -782,5 +782,20 @@
   "Continue to Find PALS": "Weiter zu PALS finden",
   "Continue to Invitations": "Weiter zu Einladungen",
   "Profile ready — continue to My trips.": "Profil fertig – weiter zu Meine Reisen.",
-  "Your approved Stripe ID and selfie check is shared across PALS and sitter registration. You do not need to repeat it. Stripe may separately request details for payouts.": "Deine bestätigte Stripe-Prüfung mit Ausweis und Selfie wird für PALS und die Sitter-Registrierung gemeinsam verwendet. Du musst sie nicht wiederholen. Stripe kann für Auszahlungen separat Angaben anfordern."
+  "Your approved Stripe ID and selfie check is shared across PALS and sitter registration. You do not need to repeat it. Stripe may separately request details for payouts.": "Deine bestätigte Stripe-Prüfung mit Ausweis und Selfie wird für PALS und die Sitter-Registrierung gemeinsam verwendet. Du musst sie nicht wiederholen. Stripe kann für Auszahlungen separat Angaben anfordern.",
+  "Your TreatCoin balance": "Dein TreatCoin-Guthaben",
+  "How barter works": "So funktioniert der Tausch",
+  "Sit for a member’s pet": "Betreue das Tier eines Mitglieds",
+  "Complete a booking as a sitter and the TreatCoins for that booking move to your balance.": "Schließe eine Buchung als Sitter ab und die TreatCoins dafür werden deinem Guthaben gutgeschrieben.",
+  "Spend them on your own pet": "Gib sie für dein eigenes Tier aus",
+  "When a member sits for your pet, you spend TreatCoins from your balance on that booking.": "Wenn ein Mitglied dein Tier betreut, gibst du TreatCoins aus deinem Guthaben für diese Buchung aus.",
+  "Referral TreatCoins still land in your balance and are spent on sitting, like every other TreatCoin.": "Empfehlungs-TreatCoins werden weiterhin deinem Guthaben gutgeschrieben und wie alle TreatCoins für Betreuung ausgegeben.",
+  "View wallet": "Wallet ansehen",
+  "TreatCoins are OkTreat's community barter credit. You earn them by sitting for other members' pets, and you spend them when a member sits for yours. TreatCoins cannot be bought, cannot be cashed out, and have no cash value. They move only through a completed booking.": "TreatCoins sind OkTreats gemeinschaftliches Tauschguthaben. Sie verdienen sie, indem Sie die Tiere anderer Mitglieder betreuen, und geben sie aus, wenn ein Mitglied Ihr Tier betreut. TreatCoins können nicht gekauft oder ausgezahlt werden und haben keinen Geldwert. Sie bewegen sich nur durch eine abgeschlossene Buchung.",
+  "Your approved Stripe ID and selfie check is shared across PALS and sitter registration. You do not need to repeat it.": "Deine genehmigte Stripe-ID- und Selfie-Prüfung wird für PALS und die Sitter-Registrierung gemeinsam genutzt. Du musst sie nicht wiederholen.",
+  "Barter balance — earned by sitting, spent on sitting": "Tauschguthaben — durch Betreuung verdient, für Betreuung ausgegeben",
+  "No earning activity yet. Sit for a member's pet and the TreatCoins you earn will show up here.": "Noch keine Einnahmen. Betreue das Tier eines Mitglieds und die verdienten TreatCoins erscheinen hier.",
+  "Verify your account and apply my code to get {{friend}} bonus TreatCoins. I get {{inviter}} TreatCoins too. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "Verifiziere dein Konto und nutze meinen Code, um {{friend}} Bonus-TreatCoins zu erhalten. Ich erhalte ebenfalls {{inviter}} TreatCoins. TreatCoins sind Tauschguthaben: durch Betreuung verdient, für Betreuung ausgegeben, nicht kaufbar und nicht auszahlbar.",
+  "Your friend gets {{friend}} bonus TreatCoins and you get {{inviter}} TreatCoins when they verify their account and apply your referral code. One referral reward per account. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "Dein Freund erhält {{friend}} Bonus-TreatCoins und du erhältst {{inviter}} TreatCoins, wenn das Konto verifiziert und dein Empfehlungscode verwendet wird. Eine Empfehlungsprämie pro Konto. TreatCoins sind Tauschguthaben: durch Betreuung verdient, für Betreuung ausgegeben, nicht kaufbar und nicht auszahlbar.",
+  "OkTreat Plus": "OkTreat Plus"
 }

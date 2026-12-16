@@ -19,7 +19,7 @@ const en = {
   ]},
   terms: { title: 'Terms of Service', intro: 'This short guide explains key service points. It does not replace the full existing Terms, available below in English. No new agreement is being requested on this screen.', sections: [
     ['Your account and care', 'Keep your account secure and provide accurate information. Discuss your pet’s needs and agree care arrangements before booking. A profile, identity check or conversation does not guarantee suitability or safety.'],
-    ['TreatCoins', 'TreatCoins are internal pet-care credits, separate from ALOHA. Review current purchase, booking, hold, cancellation, completion and cash-out rules in the relevant transaction. Purchased TreatCoins cannot be cashed out.'],
+    ['TreatCoins', "TreatCoins are OkTreat's community barter credit. You earn them by sitting for other members' pets, and you spend them when a member sits for yours. TreatCoins cannot be bought, cannot be cashed out, and have no cash value. They move only through a completed booking. TreatCoins are separate from ALOHA."],
     ['Community and availability', 'Do not impersonate, harass, misuse personal information or interfere with the service. PALS is for adults meeting travel friends, regardless of relationship status. Availability varies by location and version. Smart Tags are passive NFC/QR tags, not GPS trackers.'],
     ['Full existing Terms', 'The complete published application Terms dated 30 January 2024 are retained below. Transaction-specific terms also apply where presented. Contact support if anything is unclear.']
   ]},
@@ -51,7 +51,7 @@ const fr = {
   ]},
   terms: { title: 'Conditions d’utilisation', intro: 'Ce résumé explique les points essentiels sans remplacer les conditions intégrales existantes, disponibles ci-dessous en anglais. Cet écran ne demande pas d’accepter un nouvel accord.', sections: [
     ['Compte et garde', 'Protégez votre compte et fournissez des informations exactes. Discutez des besoins de votre animal et convenez des modalités avant la réservation. Un profil, une vérification ou une conversation ne garantit ni l’adéquation ni la sécurité.'],
-    ['TreatCoins', 'Les TreatCoins sont des crédits internes de garde, distincts d’ALOHA. Consultez les règles d’achat, réservation, blocage, annulation, réalisation et retrait lors de la transaction. Les TreatCoins achetés ne peuvent pas être retirés en argent.'],
+    ['TreatCoins', 'Les TreatCoins sont le crédit d’échange communautaire d’OkTreat. Vous les gagnez en gardant les animaux d’autres membres et vous les dépensez lorsqu’un membre garde le vôtre. Les TreatCoins ne peuvent être ni achetés ni retirés en espèces et n’ont aucune valeur monétaire. Ils ne circulent que via une réservation terminée. Ils sont distincts d’ALOHA.'],
     ['Communauté et disponibilité', 'N’usurpez pas d’identité, ne harcelez pas, ne détournez pas de données et ne perturbez pas le service. PALS accueille les voyageurs adultes seuls, quel que soit leur statut sentimental. La disponibilité varie selon le lieu et la version. Le Smart Tag NFC/QR passif n’est pas un traceur GPS.'],
     ['Conditions intégrales existantes', 'Le texte intégral publié de l’application, daté du 30 janvier 2024, est conservé ci-dessous. Les conditions propres à une transaction s’appliquent lorsqu’elles sont présentées. Contactez l’assistance en cas de doute.']
   ]},
@@ -83,7 +83,7 @@ const ja = {
   ]},
   terms: { title: '利用規約', intro: '以下は主な内容の要約です。下に掲載する既存の英語規約全文に代わるものではありません。この画面で新たな契約への同意は求めません。', sections: [
     ['アカウントとケア', 'アカウントを安全に管理し、正確な情報を提供してください。予約前にペットのニーズとケア内容を話し合ってください。プロフィール、本人確認、会話は適性や安全性を保証しません。'],
-    ['TreatCoins', 'TreatCoinsはALOHAとは別の内部ケアクレジットです。各取引で購入、予約、保留、キャンセル、完了、換金に関する現行ルールをご確認ください。購入したTreatCoinsは換金できません。'],
+    ['TreatCoins', 'TreatCoinsはOkTreatのコミュニティ交換クレジットです。他のメンバーのペットを預かることで獲得し、メンバーに自分のペットを預かってもらうときに使います。TreatCoinsは購入も換金もできず、現金価値はありません。完了した予約を通じてのみ移動します。ALOHAとは別です。'],
     ['コミュニティと利用可能性', 'なりすまし、嫌がらせ、個人情報の悪用、サービス妨害は禁止です。PALSは交際・婚姻状況に関係なく、一人旅の成人が友人を見つけるための機能です。地域やバージョンにより利用可能な機能は異なります。受動型NFC/QRのSmart TagはGPS追跡機器ではありません。'],
     ['既存の規約全文', '公開済みのアプリ規約全文（2024年1月30日付）を下に保存しています。提示される取引固有の条件も適用されます。不明点はサポートへお問い合わせください。']
   ]},
@@ -115,7 +115,7 @@ const de = {
   ]},
   terms: { title: 'Nutzungsbedingungen', intro: 'Diese Zusammenfassung ersetzt nicht die vollständigen bestehenden Bedingungen, die unten auf Englisch verfügbar sind. Hier wird keine Zustimmung zu einer neuen Vereinbarung verlangt.', sections: [
     ['Konto und Betreuung', 'Schützen Sie Ihr Konto und machen Sie korrekte Angaben. Besprechen Sie die Bedürfnisse Ihres Tieres und die Betreuung vor der Buchung. Profil, Identitätsprüfung oder Gespräch garantieren weder Eignung noch Sicherheit.'],
-    ['TreatCoins', 'TreatCoins sind interne Betreuungsguthaben, getrennt von ALOHA. Prüfen Sie bei der Transaktion die Regeln für Kauf, Buchung, Reservierung, Stornierung, Abschluss und Auszahlung. Gekaufte TreatCoins können nicht ausgezahlt werden.'],
+    ['TreatCoins', 'TreatCoins sind OkTreats gemeinschaftliches Tauschguthaben. Sie verdienen sie, indem Sie die Tiere anderer Mitglieder betreuen, und geben sie aus, wenn ein Mitglied Ihr Tier betreut. TreatCoins können nicht gekauft oder ausgezahlt werden und haben keinen Geldwert. Sie bewegen sich nur durch eine abgeschlossene Buchung. Sie sind getrennt von ALOHA.'],
     ['Gemeinschaft und Verfügbarkeit', 'Keine Identitätstäuschung, Belästigung, missbräuchliche Datennutzung oder Dienststörung. PALS ist für erwachsene Alleinreisende unabhängig vom Beziehungsstatus. Funktionen variieren nach Ort und Version. Passive NFC/QR-Smart-Tags sind keine GPS-Tracker.'],
     ['Bestehender Volltext', 'Die vollständig veröffentlichten App-Bedingungen vom 30. Januar 2024 bleiben unten erhalten. Angezeigte transaktionsbezogene Bedingungen gelten ebenfalls. Bei Fragen hilft der Support.']
   ]},
@@ -147,7 +147,7 @@ const zh = {
   ]},
   terms: { title: '服务条款', intro: '以下为要点摘要，不取代下方保留的现有英文完整条款。本页面不要求接受新协议。', sections: [
     ['账户与照护', '保护账户安全并提供准确信息。预订前讨论宠物需求及照护安排。个人资料、身份验证或对话均不能保证适合程度或安全。'],
-    ['TreatCoins', 'TreatCoins是内部宠物照护积分，与ALOHA分开。请在相关交易中查看购买、预订、冻结、取消、完成及提现规则。购买的TreatCoins不可提现。'],
+    ['TreatCoins', 'TreatCoins是OkTreat的社区互换积分。您通过照护其他会员的宠物赚取TreatCoins，并在会员照护您的宠物时使用。TreatCoins不能购买、不能提现，也没有现金价值。它们仅通过已完成的预订转移。TreatCoins与ALOHA分开。'],
     ['社区与可用性', '不得冒充他人、骚扰、滥用个人信息或干扰服务。PALS供成年独自旅行者结交朋友，不限制感情或婚姻状态。功能因地点及版本而异。被动式NFC/QR Smart Tag不是GPS追踪器。'],
     ['现有完整条款', '下方保留2024年1月30日发布的完整应用条款。交易中展示的特定条款也适用。如有疑问，请联系支持。']
   ]},

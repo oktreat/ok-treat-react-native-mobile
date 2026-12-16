@@ -1,10 +1,7 @@
-// My Earnings — sitter-only screen. Reads the CoinTransaction ledger
-// filtered to EARN/REFUND rows (the sitter's labor income and refund
-// adjustments). Each EARN row shows a "Cashable in X days" badge until
-// the 30-day hold elapses.
-//
-// Cash Out button is a coming-soon CTA (Phase 2). The earnings ledger
-// + summary cards are the substantive content for now.
+// TreatCoin earnings — sitter-only screen. Reads the CoinTransaction
+// ledger filtered to EARN/REFUND rows. True barter: earned TreatCoins are
+// spent on sitting only; they cannot be bought or cashed out and have no
+// cash value.
 
 import {
   View,
@@ -23,15 +20,8 @@ import { BackArrowIcon, CoinIcon } from '../../../assets';
 import { Button } from '../../../components';
 import api from '../../../config/api';
 import { useWallet } from '../../../context/WalletContext';
-import CashOutComingSoonDialog from '../../../components/CashOutComingSoonDialog';
+import { TREATCOINS_BARTER_COPY } from '../../../utils/treatCoinsCopy';
 import { iosKeyboardDismissMode } from '../../../utils/keyboard';
-
-// Days remaining until a timestamp; clamped at 0.
-function daysUntil(iso) {
-  if (!iso) return 0;
-  const ms = new Date(iso).getTime() - Date.now();
-  return Math.max(0, Math.ceil(ms / (1000 * 60 * 60 * 24)));
-}
 
 export default function SitterEarningsScreen({ navigation }) {
   const wallet = useWallet();
@@ -39,7 +29,6 @@ export default function SitterEarningsScreen({ navigation }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [cashOutDialogOpen, setCashOutDialogOpen] = useState(false);
 
   const fetchData = useCallback(async () => {
     try {
@@ -47,8 +36,8 @@ export default function SitterEarningsScreen({ navigation }) {
       setError(null);
 
       // Read the canonical CoinTransaction ledger. We surface EARN rows
-      // (labor income) and REFUND rows for the user. SPEND tx aren't
-      // relevant to the earnings story and live in PaymentMethodsScreen.
+      // (barter credit from completed bookings) and REFUND rows. SPEND
+      // rows live in PaymentMethodsScreen.
       const response = await api.get('/coins/transactions', { params: { take: 100 } });
       const data = response.data?.data || response.data || {};
       const rows = Array.isArray(data.transactions) ? data.transactions : [];
@@ -58,7 +47,6 @@ export default function SitterEarningsScreen({ navigation }) {
       setTransactions(
         relevant.map((tx) => {
           const amount = Number(tx.amount || 0);
-          const cashable = tx.cashableAt ? new Date(tx.cashableAt) <= new Date() : true;
           return {
             id: tx.id,
             description: tx.description || tx.type,
@@ -76,9 +64,6 @@ export default function SitterEarningsScreen({ navigation }) {
                   hour12: true,
                 })
               : '',
-            cashableAt: tx.cashableAt || null,
-            cashable,
-            cashableInDays: tx.cashableAt && !cashable ? daysUntil(tx.cashableAt) : 0,
             type: tx.type,
           };
         }),
@@ -114,7 +99,7 @@ export default function SitterEarningsScreen({ navigation }) {
           <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
             <BackArrowIcon width={20} height={20} fill="#090E12" />
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>My Earnings</Text>
+          <Text style={styles.headerTitle}>TreatCoin Earnings</Text>
           <View style={styles.placeholder} />
         </View>
 
@@ -132,24 +117,20 @@ export default function SitterEarningsScreen({ navigation }) {
             </View>
             <View style={styles.summarySplit}>
               <View style={styles.summaryHalf}>
-                <Text style={styles.summarySubLabel}>In 30-day hold</Text>
+                <Text style={styles.summarySubLabel}>Total balance</Text>
                 <Text style={styles.summarySubAmount}>
-                  {wallet.upcomingEarnings.toLocaleString()}
+                  {wallet.coinBalance.toLocaleString()}
                 </Text>
               </View>
               <View style={styles.summaryHalfBorder}>
-                <Text style={styles.summarySubLabel}>Cashable</Text>
-                <Text style={styles.summarySubAmount}>
-                  {Math.max(
-                    0,
-                    wallet.earnedCoinBalance - wallet.upcomingEarnings,
-                  ).toLocaleString()}
-                </Text>
+                <Text style={styles.summarySubLabel}>Spend on</Text>
+                <Text style={styles.summarySubAmount}>Sitting</Text>
               </View>
             </View>
+            <Text style={styles.barterCopy}>{TREATCOINS_BARTER_COPY}</Text>
             <Button
-              title="Cash Out"
-              onPress={() => setCashOutDialogOpen(true)}
+              title="Earn TreatCoins"
+              onPress={() => navigation.navigate('ShopCoins')}
               fullWidth
               size="medium"
             />
@@ -160,7 +141,7 @@ export default function SitterEarningsScreen({ navigation }) {
             <Icon name="search" size={18} color="#6B7271" style={{ marginRight: 8 }} />
             <TextInput
               style={styles.searchInput}
-              placeholder="Search earnings"
+              placeholder="Search TreatCoin history"
               placeholderTextColor="#6B7271"
               value={searchQuery}
               onChangeText={setSearchQuery}
@@ -176,7 +157,7 @@ export default function SitterEarningsScreen({ navigation }) {
             <Text style={styles.errorText}>{error}</Text>
           ) : filtered.length === 0 ? (
             <Text style={styles.emptyText}>
-              No earnings yet. Complete a booking to start earning TreatCoins.
+              No TreatCoins earned yet. Complete a booking as a sitter to earn TreatCoins.
             </Text>
           ) : (
             <View style={styles.txList}>
@@ -198,17 +179,9 @@ export default function SitterEarningsScreen({ navigation }) {
                   <View style={styles.txFooter}>
                     <Text style={styles.txDate}>{tx.date}</Text>
                     {tx.type === 'EARN' && (
-                      tx.cashable ? (
-                        <View style={[styles.badge, { backgroundColor: '#3FA477' }]}>
-                          <Text style={styles.badgeText}>Cashable</Text>
-                        </View>
-                      ) : (
-                        <View style={[styles.badge, { backgroundColor: '#F59E0B' }]}>
-                          <Text style={styles.badgeText}>
-                            Cashable in {tx.cashableInDays}d
-                          </Text>
-                        </View>
-                      )
+                      <View style={[styles.badge, { backgroundColor: '#3FA477' }]}>
+                        <Text style={styles.badgeText}>Completed booking</Text>
+                      </View>
                     )}
                   </View>
                 </View>
@@ -217,10 +190,6 @@ export default function SitterEarningsScreen({ navigation }) {
           )}
         </KeyboardAwareScrollView>
 
-        <CashOutComingSoonDialog
-          visible={cashOutDialogOpen}
-          onClose={() => setCashOutDialogOpen(false)}
-        />
       </View>
     </ScreenWrapper>
   );
@@ -310,6 +279,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginTop: 4,
   },
+  barterCopy: { color: '#173342', fontSize: 13, fontFamily: 'Avenir LT Std', lineHeight: 19 },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',

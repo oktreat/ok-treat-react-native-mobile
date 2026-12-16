@@ -43,12 +43,12 @@ import ShopCoinsScreen from '../screens/financial/ShopCoinsScreen';
 import PaymentMethodsScreen from '../screens/financial/PaymentMethodsScreen';
 import TransactionHistoryScreen from '../screens/financial/TransactionHistoryScreen';
 import CashOutScreen from '../screens/financial/CashOutScreen';
+import PlusMembershipScreen from '../screens/financial/PlusMembershipScreen';
 
 import ChatListScreen from '../screens/messages/ChatListScreen';
 import ChatConversationScreen from '../screens/messages/ChatConversationScreen';
 import NotificationsScreen from '../screens/notifications/NotificationsScreen';
 import NotificationPreferencesScreen from '../screens/notifications/NotificationPreferencesScreen';
-import PaymentCountryScreen from '../screens/settings/PaymentCountryScreen';
 import LanguageScreen from '../screens/auth/LanguageScreen';
 import SettingsScreen from '../screens/settings/SettingsScreen';
 import BlockedUsersScreen from '../screens/settings/BlockedUsersScreen';
@@ -300,6 +300,9 @@ export default function MainNavigator() {
       <RootStack.Screen name="TransactionHistory" component={TransactionHistoryScreen} />
       <RootStack.Screen name="CashOut" component={CashOutScreen} />
       <RootStack.Screen name="ShopCoins" component={ShopCoinsScreen} />
+      {/* Plus paywall: menu entry is flag-gated (default OFF); route is
+          registered so enabling the flag needs no navigation change. */}
+      <RootStack.Screen name="PlusMembership" component={PlusMembershipScreen} />
       {/* PaymentMethods (AlohaPay) is also registered inside MoreStack —
           mirror at the root so deep-link callers like notification taps,
           which originate outside the More tab, can reach it directly. */}
@@ -313,7 +316,6 @@ export default function MainNavigator() {
       <RootStack.Screen name="Settings" component={SettingsScreen} />
       <RootStack.Screen name="Information" component={InformationScreen} />
       <RootStack.Screen name="Language" component={LanguageScreen} />
-      <RootStack.Screen name="PaymentCountry" component={PaymentCountryScreen} />
       <RootStack.Screen name="BlockedUsers" component={BlockedUsersScreen} />
       <RootStack.Screen name="BecomeASitterIntro" component={BecomeASitterIntroScreen} />
       <RootStack.Screen name="VerifyIdentity" component={VerifyIdentityScreen} />

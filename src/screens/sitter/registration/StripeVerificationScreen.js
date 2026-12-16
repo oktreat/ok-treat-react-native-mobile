@@ -17,7 +17,7 @@ export default function StripeVerificationScreen({ navigation }) {
   const handleDecline = () => {
     Alert.alert(
       'Skip identity verification?',
-      'Without verification you won\'t be able to receive payouts or be approved as a sitter. You can come back and complete this any time.',
+      'Without verification you won\'t be able to be approved as a sitter. You can come back and complete this any time.',
       [
         { text: 'Continue verifying', style: 'cancel' },
         {

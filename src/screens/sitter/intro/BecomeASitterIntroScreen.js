@@ -217,13 +217,13 @@ export default function BecomeASitterIntroScreen({ navigation }) {
                 <View style={styles.stepCard}>
                   <Text style={styles.stepTitle}>3. Get coins</Text>
                   <Text style={styles.stepDescription}>
-                    Coins become available for withdrawal 2 days after you finishing a service.
+                    TreatCoins move to your balance when a booking is completed, to spend when a member sits for your pet.
                   </Text>
                 </View>
                 <View style={styles.stepCard}>
                   <Text style={styles.stepTitle}>4. Keep earning</Text>
                   <Text style={styles.stepDescription}>
-                    Once you earn your first Coins, we'll gather the tax info we need. Learn More
+                    TreatCoins cannot be bought or cashed out and have no cash value.
                   </Text>
                 </View>
               </View> */}

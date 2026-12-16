@@ -82,7 +82,7 @@ export default function InviteFriendsScreen({ navigation }) {
         message:
           copy('Join me on OkTreat — the app for trusted pet sitters! 🐾') + '\n\n' +
           copy('Use my referral code {{code}}.', {code}) + ' ' +
-          copy('Verify your account and apply my code to get {{friend}} bonus TreatCoins. I get {{inviter}} TreatCoins too. Promotional TreatCoins cannot be withdrawn as cash.', {friend:referredReward, inviter:referrerReward}) +
+          copy('Verify your account and apply my code to get {{friend}} bonus TreatCoins. I get {{inviter}} TreatCoins too. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.', {friend:referredReward, inviter:referrerReward}) +
           downloadBlock,
       });
     } catch (e) { /* dismissed */ }
@@ -109,7 +109,7 @@ export default function InviteFriendsScreen({ navigation }) {
             <Icon name="gift" size={28} color="#32A6D8" />
             <Text style={styles.heroTitle}>{copy('Give {{friend}}, get {{inviter}}', { friend: referredReward, inviter: referrerReward })}</Text>
             <Text style={styles.heroSubtitle}>
-              {copy("Your friend gets {{friend}} bonus TreatCoins and you get {{inviter}} TreatCoins when they verify their account and apply your referral code. One referral reward per account. Promotional TreatCoins cannot be withdrawn as cash.", { friend: referredReward, inviter: referrerReward })}
+              {copy("Your friend gets {{friend}} bonus TreatCoins and you get {{inviter}} TreatCoins when they verify their account and apply your referral code. One referral reward per account. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.", { friend: referredReward, inviter: referrerReward })}
             </Text>
           </View>
 

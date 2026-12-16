@@ -8,6 +8,7 @@ import ProfileVerifiedModal from '../../components/ProfileVerifiedModal';
 import api from '../../config/api';
 import { markSitterApprovalSeen } from '../../services/sitterService';
 import { useRemoteConfig } from '../../hooks/useRemoteConfig';
+import { useRevenueFlags } from '../../hooks/useRevenueFlags';
 import {
   UserCircleIcon,
   PawIcon,
@@ -24,6 +25,7 @@ export default function MoreScreen({ navigation }) {
   const { user } = useSelector(state => state.auth);
   // Admin-editable remote config (store links, Amazon "buy more tags" URL).
   const { amazonTagsUrl } = useRemoteConfig();
+  const { plusMembership } = useRevenueFlags();
   const [isSitterMode, setIsSitterMode] = useState(false);
   const [sitterStatus, setSitterStatus] = useState(null);
   const [hasSitterProfile, setHasSitterProfile] = useState(false);
@@ -167,10 +169,16 @@ export default function MoreScreen({ navigation }) {
       onPress: handleBuyTags,
     },
     {
-      title: 'Shop TreatCoins',
+      title: 'Earn TreatCoins',
       screen: 'ShopCoins',
       component: CreditCardIcon
     },
+    // Plus membership: hidden until the plusMembership flag is enabled.
+    ...(plusMembership.enabled ? [{
+      title: 'OkTreat Plus',
+      screen: 'PlusMembership',
+      component: CreditCardIcon
+    }] : []),
     {
       title: 'Invite Friends',
       screen: 'InviteFriends',

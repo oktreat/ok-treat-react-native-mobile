@@ -782,5 +782,20 @@
   "Continue to Find PALS": "Continuer vers Trouver des PALS",
   "Continue to Invitations": "Continuer vers les invitations",
   "Profile ready — continue to My trips.": "Profil prêt — passez à Mes voyages.",
-  "Your approved Stripe ID and selfie check is shared across PALS and sitter registration. You do not need to repeat it. Stripe may separately request details for payouts.": "Votre vérification Stripe confirmée avec pièce d’identité et selfie est partagée entre PALS et l’inscription comme pet-sitter. Vous n’avez pas besoin de la refaire. Stripe peut demander séparément des informations pour les versements."
+  "Your approved Stripe ID and selfie check is shared across PALS and sitter registration. You do not need to repeat it. Stripe may separately request details for payouts.": "Votre vérification Stripe confirmée avec pièce d’identité et selfie est partagée entre PALS et l’inscription comme pet-sitter. Vous n’avez pas besoin de la refaire. Stripe peut demander séparément des informations pour les versements.",
+  "Your TreatCoin balance": "Votre solde de TreatCoins",
+  "How barter works": "Comment fonctionne l’échange",
+  "Sit for a member’s pet": "Gardez l’animal d’un membre",
+  "Complete a booking as a sitter and the TreatCoins for that booking move to your balance.": "Terminez une réservation comme gardien et les TreatCoins de cette réservation sont ajoutés à votre solde.",
+  "Spend them on your own pet": "Dépensez-les pour votre animal",
+  "When a member sits for your pet, you spend TreatCoins from your balance on that booking.": "Lorsqu’un membre garde votre animal, vous dépensez les TreatCoins de votre solde pour cette réservation.",
+  "Referral TreatCoins still land in your balance and are spent on sitting, like every other TreatCoin.": "Les TreatCoins de parrainage sont toujours ajoutés à votre solde et dépensés en garde, comme tous les autres TreatCoins.",
+  "View wallet": "Voir le portefeuille",
+  "TreatCoins are OkTreat's community barter credit. You earn them by sitting for other members' pets, and you spend them when a member sits for yours. TreatCoins cannot be bought, cannot be cashed out, and have no cash value. They move only through a completed booking.": "Les TreatCoins sont le crédit d’échange communautaire d’OkTreat. Vous les gagnez en gardant les animaux d’autres membres et vous les dépensez lorsqu’un membre garde le vôtre. Les TreatCoins ne peuvent être ni achetés ni retirés en espèces et n’ont aucune valeur monétaire. Ils ne circulent que via une réservation terminée.",
+  "Your approved Stripe ID and selfie check is shared across PALS and sitter registration. You do not need to repeat it.": "Votre contrôle d’identité Stripe approuvé est partagé entre PALS et l’inscription comme gardien. Vous n’avez pas à le refaire.",
+  "Barter balance — earned by sitting, spent on sitting": "Solde d’échange — gagné en gardant, dépensé en garde",
+  "No earning activity yet. Sit for a member's pet and the TreatCoins you earn will show up here.": "Aucun gain pour le moment. Gardez l’animal d’un membre et les TreatCoins gagnés apparaîtront ici.",
+  "Verify your account and apply my code to get {{friend}} bonus TreatCoins. I get {{inviter}} TreatCoins too. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "Vérifiez votre compte et utilisez mon code pour recevoir {{friend}} TreatCoins bonus. Je recevrai aussi {{inviter}} TreatCoins. Les TreatCoins sont un crédit d’échange : gagnés en gardant, dépensés en garde, ils ne peuvent être ni achetés ni retirés en espèces.",
+  "Your friend gets {{friend}} bonus TreatCoins and you get {{inviter}} TreatCoins when they verify their account and apply your referral code. One referral reward per account. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "Votre ami reçoit {{friend}} TreatCoins bonus et vous recevez {{inviter}} TreatCoins lorsqu’il vérifie son compte et utilise votre code de parrainage. Une seule récompense par compte. Les TreatCoins sont un crédit d’échange : gagnés en gardant, dépensés en garde, ils ne peuvent être ni achetés ni retirés en espèces.",
+  "OkTreat Plus": "OkTreat Plus"
 }

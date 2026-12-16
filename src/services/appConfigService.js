@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../config/api';
+import { DEFAULT_REVENUE_CONFIG, normalizeRevenueConfig } from '../utils/revenueModel';
 
 // Remote app config (admin-editable via /api/app/config). Fetched on launch.
 // Keep these defaults in sync with the backend's DEFAULT_APP_CONFIG so the app
@@ -22,6 +23,9 @@ export const DEFAULT_REMOTE_CONFIG = {
   // Never advertise the new offer against an older backend without the policy.
   referralProgram: { enabled: false, referrerReward: 100, referredReward: 100, qualification: 'NEW_USER_VERIFIED_REFERRER_FIRST_BOOKING' },
   maintenance: { ...DEFAULT_MAINTENANCE },
+  // Revenue surfaces (service fee / Plus / paid lane): all OFF until the
+  // backend explicitly enables each one. See utils/revenueModel.js.
+  revenue: DEFAULT_REVENUE_CONFIG,
 };
 
 // Merge a raw config object over defaults, deep-merging `maintenance` so a
@@ -33,6 +37,7 @@ function mergeConfig(raw) {
     ...cfg,
     referralProgram: { ...DEFAULT_REMOTE_CONFIG.referralProgram, ...(cfg.referralProgram || {}) },
     maintenance: { ...DEFAULT_MAINTENANCE, ...(cfg.maintenance || {}) },
+    revenue: normalizeRevenueConfig(cfg.revenue),
   };
 }
 

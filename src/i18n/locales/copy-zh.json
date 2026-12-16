@@ -387,5 +387,22 @@
   "Continue to Find PALS": "继续查找 PALS",
   "Continue to Invitations": "继续前往邀请",
   "Profile ready — continue to My trips.": "个人资料已准备好，继续前往“我的行程”。",
-  "Your approved Stripe ID and selfie check is shared across PALS and sitter registration. You do not need to repeat it. Stripe may separately request details for payouts.": "您已通过 Stripe 完成的身份证件和自拍验证可同时用于 PALS 和宠物保姆注册，无需重复验证。Stripe 可能会另外要求提供收款所需的信息。"
+  "Your approved Stripe ID and selfie check is shared across PALS and sitter registration. You do not need to repeat it. Stripe may separately request details for payouts.": "您已通过 Stripe 完成的身份证件和自拍验证可同时用于 PALS 和宠物保姆注册，无需重复验证。Stripe 可能会另外要求提供收款所需的信息。",
+  "Earn TreatCoins": "赚取TreatCoins",
+  "Your TreatCoin balance": "您的TreatCoins余额",
+  "How barter works": "互换方式",
+  "Sit for a member’s pet": "照护会员的宠物",
+  "Complete a booking as a sitter and the TreatCoins for that booking move to your balance.": "作为照护者完成预订后，该预订的TreatCoins将转入您的余额。",
+  "Spend them on your own pet": "用于您自己的宠物",
+  "When a member sits for your pet, you spend TreatCoins from your balance on that booking.": "当会员照护您的宠物时，您将从余额中支付该预订的TreatCoins。",
+  "Referral TreatCoins still land in your balance and are spent on sitting, like every other TreatCoin.": "推荐TreatCoins仍会进入您的余额，并与其他TreatCoins一样用于宠物照护。",
+  "View wallet": "查看钱包",
+  "TreatCoins are OkTreat's community barter credit. You earn them by sitting for other members' pets, and you spend them when a member sits for yours. TreatCoins cannot be bought, cannot be cashed out, and have no cash value. They move only through a completed booking.": "TreatCoins是OkTreat的社区互换积分。您通过照护其他会员的宠物赚取TreatCoins，并在会员照护您的宠物时使用。TreatCoins不能购买、不能提现，也没有现金价值。它们仅通过已完成的预订转移。",
+  "Your approved Stripe ID and selfie check is shared across PALS and sitter registration. You do not need to repeat it.": "您已通过的Stripe身份证件和自拍验证在PALS和照护者注册之间共享，无需重复进行。",
+  "TreatCoins": "TreatCoins",
+  "Barter balance — earned by sitting, spent on sitting": "互换余额 — 通过照护赚取，用于照护",
+  "No earning activity yet. Sit for a member's pet and the TreatCoins you earn will show up here.": "暂无赚取记录。照护会员的宠物后，您赚取的TreatCoins将显示在这里。",
+  "Verify your account and apply my code to get {{friend}} bonus TreatCoins. I get {{inviter}} TreatCoins too. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "验证账户并使用我的推荐码，即可获得{{friend}}奖励TreatCoins。我也会获得{{inviter}}TreatCoins。TreatCoins是互换积分：通过照护赚取，用于照护，不能购买或提现。",
+  "Your friend gets {{friend}} bonus TreatCoins and you get {{inviter}} TreatCoins when they verify their account and apply your referral code. One referral reward per account. TreatCoins are barter credit: earned by sitting, spent on sitting, and cannot be bought or cashed out.": "好友验证账户并使用您的推荐码后，好友可获得{{friend}}奖励TreatCoins，您可获得{{inviter}}TreatCoins。每个账户仅限一次推荐奖励。TreatCoins是互换积分：通过照护赚取，用于照护，不能购买或提现。",
+  "OkTreat Plus": "OkTreat Plus"
 }

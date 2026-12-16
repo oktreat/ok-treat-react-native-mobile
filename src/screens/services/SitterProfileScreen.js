@@ -9,6 +9,9 @@ import { BackArrowIcon, StarIcon, LocationPinIcon, ImageHereIcon, VerifiedIcon, 
 import { Button } from '../../components';
 import api from '../../config/api';
 import { getServiceUnit } from '../../utils/serviceUnits';
+import { useRevenueFlags } from '../../hooks/useRevenueFlags';
+import { resolveBookingLane } from '../../utils/revenueModel';
+import BookingLaneBadge from '../../components/BookingLaneBadge';
 import moment from 'moment';
 
 const { width } = Dimensions.get('window');
@@ -22,6 +25,7 @@ export default function SitterProfileScreen({ navigation, route }) {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [expandedServices, setExpandedServices] = useState({});
   const insets = useSafeAreaInsets();
+  const revenue = useRevenueFlags();
 
   useEffect(() => {
     const fetchFullProfile = async () => {
@@ -449,6 +453,16 @@ export default function SitterProfileScreen({ navigation, route }) {
 
     return (
       <View style={styles.tabContent}>
+        {revenue.paidSitterLane.enabled && (
+          <View style={{ marginBottom: 12, gap: 6 }}>
+            <BookingLaneBadge lane={resolveBookingLane(revenue, { sitter: sitterData })} />
+            <Text style={{ color: '#526571', fontSize: 12, fontFamily: 'Avenir LT Std', lineHeight: 18 }}>
+              {resolveBookingLane(revenue, { sitter: sitterData }) === 'paid'
+                ? 'Paid sitter: you pay this sitter by card. No TreatCoins are earned or spent on a paid booking.'
+                : 'Barter: TreatCoins are earned by sitting and spent on sitting. They cannot be bought or cashed out.'}
+            </Text>
+          </View>
+        )}
         {availableServices.length > 0 ? (
           availableServices.map((serviceType, index) => {
             const isSearchedService = serviceType === searchedServiceType;

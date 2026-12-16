@@ -11,6 +11,9 @@ import { createBooking } from '../../services/bookingService';
 import { getUserPets } from '../../services/petService';
 import { useWallet } from '../../context/WalletContext';
 import { getServiceUnit } from '../../utils/serviceUnits';
+import { useRevenueFlags } from '../../hooks/useRevenueFlags';
+import { resolveBookingLane, formatUsd } from '../../utils/revenueModel';
+import BookingLaneBadge from '../../components/BookingLaneBadge';
 import { finishFlow } from '../../navigation/navHelpers';
 import moment from 'moment';
 import { iosKeyboardDismissMode } from '../../utils/keyboard';
@@ -56,7 +59,10 @@ export default function ContactSitterScreen({ navigation, route }) {
   const alert = useAppAlert();
   const insets = useSafeAreaInsets();
   const wallet = useWallet();
-  const { sitter, service, serviceType, startDate, endDate } = route?.params || {};
+  const { sitter, service, serviceType, startDate, endDate, bookingLane } = route?.params || {};
+  const revenue = useRevenueFlags();
+  const lane = resolveBookingLane(revenue, { sitter, bookingLane });
+  const isPaidLane = lane === 'paid';
   const [message, setMessage] = useState('');
   const [pets, setPets] = useState([]);
   const [selectedPetId, setSelectedPetId] = useState(null);
@@ -92,7 +98,7 @@ export default function ContactSitterScreen({ navigation, route }) {
   };
 
   // Refresh balance whenever this screen opens — covers the case where the
-  // user pulled coins via ShopCoins on a sibling stack and came back.
+  // user earned coins via the Earn TreatCoins screen and came back.
   useEffect(() => {
     wallet.refresh();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -170,9 +176,18 @@ export default function ContactSitterScreen({ navigation, route }) {
   const unitCount = getUnitCount();
   const totalCost = Math.max(0, Math.round(getBaseRate() * (unitCount || 1)));
   const balance = wallet.coinBalance;
-  const insufficient = totalCost > 0 && balance < totalCost;
+  // Paid-lane bookings never touch TreatCoins; barter bookings never pay
+  // cash to the sitter. The optional card service fee (flag-gated) is
+  // OkTreat's fee on a completed barter booking, not a coin purchase.
+  const insufficient = !isPaidLane && totalCost > 0 && balance < totalCost;
 
   const handleSendRequest = async () => {
+    if (isPaidLane) {
+      // Stripe Connect paid bookings are not live yet; never fall through
+      // to the barter (coin) booking path for a paid sitter.
+      alert('Paid bookings coming soon', 'Paid-sitter bookings are not available yet. No payment has been taken and no TreatCoins were spent.', 'pending');
+      return;
+    }
     if (!message.trim()) {
       alert('Message Required', 'Please enter a message before sending your request.', 'pending');
       return;
@@ -203,7 +218,7 @@ export default function ContactSitterScreen({ navigation, route }) {
     if (insufficient) {
       alert(
         'Not Enough TreatCoins',
-        `You need ${totalCost} TreatCoins for this booking but only have ${balance}. Tap Buy TreatCoins to top up.`,
+        `You need ${totalCost} TreatCoins for this booking but only have ${balance}. Earn TreatCoins by sitting for another member's pet.`,
         'pending',
       );
       return;
@@ -234,7 +249,7 @@ export default function ContactSitterScreen({ navigation, route }) {
         alert('No connection', 'We couldn’t reach the server. Check your internet and try again.', 'error');
       } else if (msg && /coin balance/i.test(msg)) {
         // Server-side balance rejection — the message already has need/have numbers.
-        alert('Not enough TreatCoins', `${msg} Tap Buy TreatCoins to top up.`, 'pending');
+        alert('Not enough TreatCoins', msg, 'pending');
       } else if (err?.status === 404) {
         alert('No longer available', msg || 'This sitter or pet is no longer available. Please search again.', 'pending');
       } else if (err?.status === 400 && msg) {
@@ -342,8 +357,21 @@ export default function ContactSitterScreen({ navigation, route }) {
             </View>
           </View>
 
-          {/* Price Summary + balance + Buy Coins CTA */}
-          {baseRate > 0 && (
+          {/* Paid lane (flag-gated): card payment to the sitter, no coins. */}
+          {isPaidLane && (
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>Paid sitter booking</Text>
+              <View style={styles.card}>
+                <BookingLaneBadge lane="paid" />
+                <Text style={{ color: '#173342', fontSize: 13, fontFamily: 'Avenir LT Std', lineHeight: 19, marginTop: 10 }}>
+                  {`You pay this sitter by card through Stripe. OkTreat keeps ${revenue.paidSitterLane.platformFeePercent}% as its platform fee. No TreatCoins are earned or spent on a paid booking — TreatCoins are barter only.`}
+                </Text>
+              </View>
+            </View>
+          )}
+
+          {/* Price Summary + balance + Earn TreatCoins CTA */}
+          {!isPaidLane && baseRate > 0 && (
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Price Estimate</Text>
               <View style={styles.card}>
@@ -351,6 +379,25 @@ export default function ContactSitterScreen({ navigation, route }) {
                   <Text style={styles.priceLabel}>{baseRate} TreatCoins x {unitCount || 1} {unitLabel}</Text>
                   <Text style={styles.priceValue}>{totalCost} TreatCoins</Text>
                 </View>
+                {revenue.paidSitterLane.enabled && (
+                  <View style={{ marginTop: 10, gap: 6 }}>
+                    <BookingLaneBadge lane="barter" />
+                    <Text style={{ color: '#526571', fontSize: 12, fontFamily: 'Avenir LT Std', lineHeight: 18 }}>
+                      Barter booking: TreatCoins move only through this completed booking and have no cash value.
+                    </Text>
+                  </View>
+                )}
+                {revenue.bookingServiceFee.enabled && (
+                  <View style={{ marginTop: 12 }}>
+                    <View style={styles.priceRow}>
+                      <Text style={styles.priceLabel}>OkTreat service fee</Text>
+                      <Text style={styles.priceValue}>{formatUsd(revenue.bookingServiceFee.amountUsd)}</Text>
+                    </View>
+                    <Text style={{ color: '#526571', fontSize: 12, fontFamily: 'Avenir LT Std', lineHeight: 18, marginTop: 6 }}>
+                      Paid by card by you, the owner, per completed barter booking. This is OkTreat's service fee for matching and support — it does not buy TreatCoins. TreatCoins are barter only: earned by sitting, spent on sitting, never bought or cashed out.
+                    </Text>
+                  </View>
+                )}
                 <View style={[styles.priceRow, { marginTop: 8 }]}>
                   <Text style={[styles.priceLabel, { fontSize: 12, color: '#818898' }]}>Your balance</Text>
                   <Text style={[
@@ -376,7 +423,7 @@ export default function ContactSitterScreen({ navigation, route }) {
                       }}
                     >
                       <Text style={{ color: '#fff', fontWeight: '600', fontSize: 13, fontFamily: 'Avenir LT Std' }}>
-                        Buy TreatCoins
+                        Earn TreatCoins
                       </Text>
                     </TouchableOpacity>
                   </View>
