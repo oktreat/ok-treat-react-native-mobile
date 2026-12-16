@@ -12,7 +12,7 @@ import { getUserPets } from '../../services/petService';
 import { useWallet } from '../../context/WalletContext';
 import { getServiceUnit } from '../../utils/serviceUnits';
 import { useRevenueFlags } from '../../hooks/useRevenueFlags';
-import { resolveBookingLane, formatUsd } from '../../utils/revenueModel';
+import { resolveBookingLane, formatUsd, bookingFeeDisclosure } from '../../utils/revenueModel';
 import BookingLaneBadge from '../../components/BookingLaneBadge';
 import { finishFlow } from '../../navigation/navHelpers';
 import moment from 'moment';
@@ -387,14 +387,14 @@ export default function ContactSitterScreen({ navigation, route }) {
                     </Text>
                   </View>
                 )}
-                {revenue.bookingServiceFee.enabled && (
+                {revenue.bookingServiceFee.enabled && bookingFeeDisclosure(revenue) && (
                   <View style={{ marginTop: 12 }}>
                     <View style={styles.priceRow}>
                       <Text style={styles.priceLabel}>OkTreat service fee</Text>
-                      <Text style={styles.priceValue}>{formatUsd(revenue.bookingServiceFee.amountUsd)}</Text>
+                      <Text style={styles.priceValue}>{bookingFeeDisclosure(revenue).headline}</Text>
                     </View>
                     <Text style={{ color: '#526571', fontSize: 12, fontFamily: 'Avenir LT Std', lineHeight: 18, marginTop: 6 }}>
-                      Paid by card by you, the owner, per completed barter booking. This is OkTreat's service fee for matching and support — it does not buy TreatCoins. TreatCoins are barter only: earned by sitting, spent on sitting, never bought or cashed out.
+                      {bookingFeeDisclosure(revenue).body}
                     </Text>
                   </View>
                 )}

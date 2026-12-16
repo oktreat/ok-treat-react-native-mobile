@@ -73,6 +73,7 @@ test('Plus paywall is a disabled IAP stub, never a fake purchase', () => {
   assert.ok(!/setEntitlement\('active'\)/.test(plus.replace(/data\.plusActive[^\n]*/, '')));
   assert.ok(read('src/screens/main/MoreScreen.js').includes('plusMembership.enabled'));
   const contact = read('src/screens/services/ContactSitterScreen.js');
-  assert.ok(contact.includes('revenue.bookingServiceFee.enabled') && contact.includes("OkTreat's service fee"));
+  assert.ok(contact.includes('revenue.bookingServiceFee.enabled') && contact.includes('bookingFeeDisclosure'));
+  assert.ok(read('src/utils/revenueModel.js').includes("OkTreat's service fee"));
   assert.ok(contact.includes('No TreatCoins are earned or spent on a paid booking'));
 });
